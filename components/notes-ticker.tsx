@@ -1,61 +1,155 @@
 "use client"
 
-import { FileText, BookOpen, Video, HelpCircle, Code, Cpu, Database, Globe, Lightbulb, Layers } from "lucide-react"
-import { type ReactNode } from "react"
+import { useState, useEffect } from "react"
+import { FileText, BookOpen, Archive, Video, Play, Star } from "lucide-react"
 
-/* ── Placeholder cards — will be replaced with real content ── */
-interface TickerItem {
+interface TickerResource {
   id: string
-  label: string
-  subtitle: string
-  icon: ReactNode
-  gradient: string
-  border: string
+  originalFilename: string
+  resourceType: string
+  mimeType: string
+  fileSize: number
+  averageRating: number
+  resourceUrl?: string | null
+  youtubeVideoId?: string | null
+  youtubeThumbnail?: string | null
+  youtubeTitle?: string | null
+  youtubeChannel?: string | null
+  subject?: { id: string; name: string; code: string } | null
+  uploader?: { id: string; name: string | null; email: string } | null
 }
 
-const placeholderItems: TickerItem[] = [
-  { id: "1", label: "Data Structures", subtitle: "Semester 3", icon: <Code className="h-5 w-5 text-white" />, gradient: "linear-gradient(135deg, #2563EB, #60A5FA)", border: "rgba(37,99,235,0.25)" },
-  { id: "2", label: "Operating Systems", subtitle: "Semester 4", icon: <Cpu className="h-5 w-5 text-white" />, gradient: "linear-gradient(135deg, #7C3AED, #A78BFA)", border: "rgba(124,58,237,0.25)" },
-  { id: "3", label: "Database Management", subtitle: "Semester 5", icon: <Database className="h-5 w-5 text-white" />, gradient: "linear-gradient(135deg, #059669, #34D399)", border: "rgba(5,150,105,0.25)" },
-  { id: "4", label: "Computer Networks", subtitle: "Semester 5", icon: <Globe className="h-5 w-5 text-white" />, gradient: "linear-gradient(135deg, #D97706, #FCD34D)", border: "rgba(217,119,6,0.25)" },
-  { id: "5", label: "Web Engineering", subtitle: "Semester 6", icon: <Layers className="h-5 w-5 text-white" />, gradient: "linear-gradient(135deg, #DC2626, #F87171)", border: "rgba(220,38,38,0.25)" },
-  { id: "6", label: "Machine Learning", subtitle: "Semester 7", icon: <Lightbulb className="h-5 w-5 text-white" />, gradient: "linear-gradient(135deg, #0891B2, #67E8F9)", border: "rgba(8,145,178,0.25)" },
-  { id: "7", label: "Software Engineering", subtitle: "Semester 4", icon: <BookOpen className="h-5 w-5 text-white" />, gradient: "linear-gradient(135deg, #BE185D, #F472B6)", border: "rgba(190,24,93,0.25)" },
-  { id: "8", label: "Discrete Mathematics", subtitle: "Semester 2", icon: <HelpCircle className="h-5 w-5 text-white" />, gradient: "linear-gradient(135deg, #4F46E5, #818CF8)", border: "rgba(79,70,229,0.25)" },
-  { id: "9", label: "Digital Electronics", subtitle: "Semester 3", icon: <Cpu className="h-5 w-5 text-white" />, gradient: "linear-gradient(135deg, #B45309, #FDE68A)", border: "rgba(180,83,9,0.25)" },
-  { id: "10", label: "OOP with Java", subtitle: "Semester 4", icon: <Code className="h-5 w-5 text-white" />, gradient: "linear-gradient(135deg, #15803D, #86EFAC)", border: "rgba(21,128,61,0.25)" },
-  { id: "11", label: "Theory of Computation", subtitle: "Semester 5", icon: <FileText className="h-5 w-5 text-white" />, gradient: "linear-gradient(135deg, #7E22CE, #D8B4FE)", border: "rgba(126,34,206,0.25)" },
-  { id: "12", label: "Cloud Computing", subtitle: "Semester 7", icon: <Globe className="h-5 w-5 text-white" />, gradient: "linear-gradient(135deg, #0369A1, #7DD3FC)", border: "rgba(3,105,161,0.25)" },
-]
+/* ── Single hoverboard-style card ── */
+function TickerCard({ resource }: { resource: TickerResource }) {
+  const [hovered, setHovered] = useState(false)
 
-/* ── Single ticker card ── */
-function TickerCard({ item }: { item: TickerItem }) {
+  const isYoutube = resource.mimeType === "youtube"
+  const isPdf = resource.mimeType?.includes("pdf") || resource.originalFilename?.toLowerCase().endsWith(".pdf")
+  const isImage = resource.mimeType?.startsWith("image/")
+  const ext = resource.originalFilename.split(".").pop()?.toUpperCase() || "FILE"
+  const previewSrc = resource.resourceUrl || null
+
+  // Pick gradient colour by type
+  const gradients: Record<string, string> = {
+    NOTES: "from-[#2563EB] to-[#60A5FA]",
+    SYLLABUS: "from-[#7C3AED] to-[#A78BFA]",
+    QUESTION_PAPERS: "from-[#D97706] to-[#FCD34D]",
+    VIDEOS: "from-[#DC2626] to-[#F87171]",
+    REFERENCE: "from-[#059669] to-[#34D399]",
+  }
+  const gradient = gradients[resource.resourceType] || gradients.NOTES
+
+  const title = isYoutube
+    ? resource.youtubeTitle || resource.originalFilename
+    : resource.originalFilename
+
   return (
     <div
-      className="flex-shrink-0 flex items-center gap-3 rounded-xl px-5 py-3.5 select-none cursor-default"
-      style={{
-        background: `${item.gradient.replace("linear-gradient(135deg, ", "linear-gradient(135deg, ").replace(")", "")}10)`,
-        border: `1px solid ${item.border}`,
-        backdropFilter: "blur(8px)",
-        minWidth: "240px",
-      }}
+      className="flex-shrink-0 select-none cursor-default"
+      style={{ width: "220px" }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
     >
-      {/* Icon */}
       <div
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg shadow-lg"
-        style={{ background: item.gradient }}
+        className="relative rounded-xl overflow-hidden bg-[#1a1a2e] border border-[rgba(255,255,255,0.06)] h-full flex flex-col"
+        style={{
+          transform: hovered ? "translateY(-4px)" : "none",
+          boxShadow: hovered
+            ? "0 12px 40px rgba(0,0,0,0.5)"
+            : "0 2px 8px rgba(0,0,0,0.3)",
+          transition: "all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        }}
       >
-        {item.icon}
-      </div>
+        {/* ── Thumbnail ── */}
+        <div className="relative aspect-[4/3] bg-[#0f0f1a] flex items-center justify-center overflow-hidden">
+          {isYoutube && resource.youtubeThumbnail ? (
+            <>
+              <img
+                src={resource.youtubeThumbnail}
+                alt=""
+                className="w-full h-full object-cover"
+                style={{
+                  transform: hovered ? "scale(1.05)" : "scale(1)",
+                  transition: "transform 0.5s ease",
+                }}
+              />
+              <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center shadow-xl">
+                  <Play className="h-5 w-5 text-white fill-white" style={{ marginLeft: "1px" }} />
+                </div>
+              </div>
+            </>
+          ) : isPdf && previewSrc ? (
+            <>
+              <div className="absolute inset-0 bg-white">
+                <iframe
+                  src={`https://docs.google.com/gview?url=${encodeURIComponent(previewSrc)}&embedded=true`}
+                  className="w-[200%] h-[200%] origin-top-left scale-50 border-none pointer-events-none"
+                  loading="lazy"
+                  title={resource.originalFilename}
+                />
+              </div>
+              <div className="absolute bottom-2 left-2 rounded bg-red-600 px-1.5 py-0.5 text-[8px] font-bold text-white shadow">
+                PDF
+              </div>
+            </>
+          ) : isImage && previewSrc ? (
+            <img
+              src={previewSrc}
+              alt=""
+              className="w-full h-full object-cover"
+              style={{
+                transform: hovered ? "scale(1.05)" : "scale(1)",
+                transition: "transform 0.5s ease",
+              }}
+            />
+          ) : (
+            /* ── Gradient fallback with file icon ── */
+            <div className={`absolute inset-0 bg-gradient-to-br ${gradient} flex items-center justify-center`}>
+              <div
+                className="absolute inset-0 opacity-[0.06]"
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.5) 10px, rgba(255,255,255,0.5) 20px)",
+                }}
+              />
+              <div className="relative flex flex-col items-center gap-1.5 text-white/90">
+                <div className="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center">
+                  {ext === "ZIP" ? (
+                    <Archive className="h-6 w-6 text-white" strokeWidth={1.5} />
+                  ) : resource.resourceType === "VIDEOS" ? (
+                    <Video className="h-6 w-6 text-white" strokeWidth={1.5} />
+                  ) : resource.resourceType === "SYLLABUS" ? (
+                    <BookOpen className="h-6 w-6 text-white" strokeWidth={1.5} />
+                  ) : (
+                    <FileText className="h-6 w-6 text-white" strokeWidth={1.5} />
+                  )}
+                </div>
+                <span className="text-[10px] font-bold tracking-widest uppercase">{ext}</span>
+              </div>
+            </div>
+          )}
 
-      {/* Info */}
-      <div className="flex flex-col min-w-0">
-        <span className="text-[13px] font-semibold text-foreground/90 truncate leading-snug">
-          {item.label}
-        </span>
-        <span className="text-[11px] text-muted-foreground mt-0.5">
-          {item.subtitle}
-        </span>
+          {/* Rating badge */}
+          {resource.averageRating > 0 && (
+            <div className="absolute top-1.5 right-1.5 flex items-center gap-0.5 rounded bg-black/60 backdrop-blur-sm px-1.5 py-0.5 text-white">
+              <Star className="h-2.5 w-2.5 fill-amber-400 text-amber-400" />
+              <span className="text-[9px] font-bold">{resource.averageRating.toFixed(1)}</span>
+            </div>
+          )}
+        </div>
+
+        {/* ── Title bar ── */}
+        <div className="px-3 py-2.5 bg-[#1a1a2e]">
+          <h4 className="text-[11px] font-semibold text-white/85 leading-snug line-clamp-1">
+            {title}
+          </h4>
+          {resource.subject && (
+            <span className="text-[9px] text-white/35 mt-0.5 block truncate">
+              {resource.subject.name}
+            </span>
+          )}
+        </div>
       </div>
     </div>
   )
@@ -63,30 +157,36 @@ function TickerCard({ item }: { item: TickerItem }) {
 
 /* ── Main NotesTicker ── */
 export function NotesTicker() {
-  // Duplicate items for seamless infinite loop
-  const items = [...placeholderItems, ...placeholderItems]
+  const [resources, setResources] = useState<TickerResource[]>([])
+  const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    fetch("/api/resources?limit=30")
+      .then((r) => r.json())
+      .then((data) => {
+        if (Array.isArray(data.resources) && data.resources.length > 0) {
+          setResources(data.resources)
+        }
+      })
+      .catch(() => {})
+      .finally(() => setLoaded(true))
+  }, [])
+
+  if (!loaded || resources.length === 0) return null
+
+  // Duplicate for seamless infinite loop
+  const items = [...resources, ...resources]
 
   return (
-    <section className="relative w-full overflow-hidden py-8">
-      {/* Section label */}
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 md:px-8 mb-5">
-        <div className="flex items-center gap-2">
-          <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Explore Study Materials
-          </span>
-          <div className="flex-1 h-px bg-border ml-2" />
-        </div>
-      </div>
-
+    <section className="relative w-full overflow-hidden py-8 bg-[#0d0d1a]">
       {/* Fade edges */}
       <div
-        className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 sm:w-40 z-10"
-        style={{ background: "linear-gradient(to right, var(--background), transparent)" }}
+        className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 z-10"
+        style={{ background: "linear-gradient(to right, #0d0d1a, transparent)" }}
       />
       <div
-        className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 sm:w-40 z-10"
-        style={{ background: "linear-gradient(to left, var(--background), transparent)" }}
+        className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-28 z-10"
+        style={{ background: "linear-gradient(to left, #0d0d1a, transparent)" }}
       />
 
       {/* Ticker track */}
@@ -94,11 +194,11 @@ export function NotesTicker() {
         <div
           className="flex items-center gap-4 notes-ticker-track"
           style={{
-            animationDuration: `${placeholderItems.length * 3}s`,
+            animationDuration: `${resources.length * 3.5}s`,
           }}
         >
-          {items.map((item, i) => (
-            <TickerCard key={`${item.id}-${i}`} item={item} />
+          {items.map((resource, i) => (
+            <TickerCard key={`${resource.id}-${i}`} resource={resource} />
           ))}
         </div>
       </div>
