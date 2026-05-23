@@ -294,18 +294,28 @@ export default function DownloadsPage() {
               >
                 <div className="flex items-center gap-4">
                   {/* Thumbnail / Icon */}
-                  {resource.mimeType === "youtube" && resource.youtubeThumbnail ? (
-                    <div
-                      className="relative shrink-0 w-[120px] h-[68px] rounded-xl overflow-hidden bg-black cursor-pointer"
-                      onClick={() => setYoutubeModal(resource)}
-                    >
-                      <img src={resource.youtubeThumbnail} alt="" className="w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
-                        <div className="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center shadow-lg">
-                          <Play className="h-4 w-4 text-white fill-white" />
+                  {resource.mimeType === "youtube" ? (
+                    (() => {
+                      const videoId = resource.youtubeVideoId || (resource.resourceUrl ? resource.resourceUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([^&?/]{11})/)?.[1] : null)
+                      const thumbnail = resource.youtubeThumbnail || (videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : null)
+                      return thumbnail ? (
+                        <div
+                          className="relative shrink-0 w-[120px] h-[68px] rounded-xl overflow-hidden bg-black cursor-pointer"
+                          onClick={() => setYoutubeModal(resource)}
+                        >
+                          <img src={thumbnail} alt="" className="w-full h-full object-cover" />
+                          <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
+                            <div className="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center shadow-lg">
+                              <Play className="h-4 w-4 text-white fill-white" />
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </div>
+                      ) : (
+                        <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-500`}>
+                          <Video className="h-6 w-6" />
+                        </div>
+                      )
+                    })()
                   ) : (
                     <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${typeConfig.bg}`}>
                       {resource.originalFilename?.endsWith(".zip") ? (

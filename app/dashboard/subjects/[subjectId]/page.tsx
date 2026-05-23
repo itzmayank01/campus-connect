@@ -54,6 +54,18 @@ interface SubjectInfo {
   semester?: { number: number }
 }
 
+function getYoutubeThumbnailUrl(thumbnail: string | null | undefined, videoId: string | null | undefined, url: string | null | undefined) {
+  if (thumbnail) return thumbnail
+  if (videoId) return `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+  if (url) {
+    const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([^&?/]{11})/)
+    if (match && match[1]) {
+      return `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg`
+    }
+  }
+  return null
+}
+
 /* ── Section styles per resource type ──────────────────────── */
 const sectionStyles: Record<string, { gradient: string; accent: string; icon: any; label: string }> = {
   SYLLABUS:        { gradient: "from-[#7C3AED] to-[#A78BFA]", accent: "#7C3AED", icon: BookOpen,   label: "SYLLABUS" },
@@ -92,16 +104,25 @@ function HoverCard({
       <div className="relative rounded-xl overflow-hidden bg-[#1a1a2e] border border-[rgba(255,255,255,0.06)] hover:border-[rgba(255,255,255,0.2)] hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.5)] transition-all duration-300 h-full flex flex-col cursor-pointer" onClick={onPreview}>
         {/* ── Thumbnail — shows real content preview ── */}
         <div className="relative aspect-[4/3] bg-[#0f0f1a] flex items-center justify-center overflow-hidden">
-          {isYoutube && resource.youtubeThumbnail ? (
-            /* ── YouTube video thumbnail ── */
-            <>
-              <img src={resource.youtubeThumbnail} alt="" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover/card:bg-black/50 transition-colors">
-                <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center shadow-xl">
-                  <Play className="h-6 w-6 text-white fill-white" />
+          {isYoutube ? (
+            (() => {
+              const thumb = getYoutubeThumbnailUrl(resource.youtubeThumbnail, resource.youtubeVideoId, resource.resourceUrl)
+              return thumb ? (
+                /* ── YouTube video thumbnail ── */
+                <>
+                  <img src={thumb} alt="" className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover/card:bg-black/50 transition-colors">
+                    <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center shadow-xl">
+                      <Play className="h-6 w-6 text-white fill-white" />
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="absolute inset-0 bg-gradient-to-br from-[#DC2626] to-[#7F1D1D] flex items-center justify-center">
+                  <Video className="h-10 w-10 text-white/40" />
                 </div>
-              </div>
-            </>
+              )
+            })()
           ) : isPdf && previewSrc ? (
             /* ── PDF first-page preview via Google Docs Viewer ── */
             <>
@@ -241,18 +262,21 @@ function YouTubeBanner({
               >
                 {/* Thumbnail */}
                 <div className="relative aspect-video bg-black overflow-hidden">
-                  {video.youtubeThumbnail ? (
-                    <img
-                      src={video.youtubeThumbnail}
-                      alt={video.youtubeTitle || video.originalFilename}
-                      className="w-full h-full object-cover transition-transform duration-500"
-                      style={{ transform: isHovered ? "scale(1.08)" : "scale(1)" }}
-                    />
-                  ) : (
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#DC2626] to-[#7F1D1D] flex items-center justify-center">
-                      <Video className="h-10 w-10 text-white/40" />
-                    </div>
-                  )}
+                  {(() => {
+                    const thumbnail = getYoutubeThumbnailUrl(video.youtubeThumbnail, video.youtubeVideoId, video.resourceUrl)
+                    return thumbnail ? (
+                      <img
+                        src={thumbnail}
+                        alt={video.youtubeTitle || video.originalFilename}
+                        className="w-full h-full object-cover transition-transform duration-500"
+                        style={{ transform: isHovered ? "scale(1.08)" : "scale(1)" }}
+                      />
+                    ) : (
+                      <div className="absolute inset-0 bg-gradient-to-br from-[#DC2626] to-[#7F1D1D] flex items-center justify-center">
+                        <Video className="h-10 w-10 text-white/40" />
+                      </div>
+                    )
+                  })()}
 
                   {/* Dark overlay on hover */}
                   <div

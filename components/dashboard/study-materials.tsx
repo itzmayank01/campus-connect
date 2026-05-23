@@ -54,16 +54,26 @@ function MaterialCard({ material, gradient, onNavigate }: { material: Material; 
       <div className="relative rounded-xl overflow-hidden bg-[#1a1a2e] border border-[rgba(255,255,255,0.06)] hover:border-[rgba(255,255,255,0.2)] hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 h-full flex flex-col">
         {/* ── Thumbnail ── */}
         <div className="relative aspect-[4/3] bg-[#0f0f1a] flex items-center justify-center overflow-hidden">
-          {isYoutube && material.youtubeThumbnail ? (
+          {isYoutube ? (
             /* YouTube thumbnail */
-            <>
-              <img src={material.youtubeThumbnail} alt="" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                <div className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center shadow-lg">
-                  <Play className="h-5 w-5 text-white fill-white" />
+            (() => {
+              const videoId = material.resourceUrl ? material.resourceUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([^&?/]{11})/)?.[1] : null
+              const thumbnail = material.youtubeThumbnail || (videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : null)
+              return thumbnail ? (
+                <>
+                  <img src={thumbnail} alt="" className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center shadow-lg">
+                      <Play className="h-5 w-5 text-white fill-white" />
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className={`absolute inset-0 bg-gradient-to-br ${gradient} flex items-center justify-center`}>
+                  <Video className="h-10 w-10 text-white/40" />
                 </div>
-              </div>
-            </>
+              )
+            })()
           ) : isPdf && previewSrc ? (
             /* PDF first page preview */
             <>
