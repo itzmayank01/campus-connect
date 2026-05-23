@@ -18,36 +18,18 @@ const staticCards: StaticCard[] = [
   {
     id: "1", title: "Course Content", subject: "Object Oriented Programming", type: "SYLLABUS", ext: "PDF", rating: "5.0",
     previewContent: (
-      <div className="absolute inset-0 bg-slate-50 p-4">
-        <div className="w-full h-full bg-white shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-gray-200 rounded-xl p-4 flex flex-col gap-3 text-[12px] text-gray-600 leading-normal overflow-hidden select-none">
-          <div className="flex items-center gap-3 mb-1">
-            <div className="w-12 h-12 rounded-lg bg-blue-50 shrink-0 flex items-center justify-center text-[22px]">📘</div>
-            <div className="min-w-0">
-              <div className="font-bold text-[14px] text-gray-900 tracking-tight">COURSE PLAN</div>
-              <div className="text-gray-400 text-[10px]">Session 2024-25</div>
-            </div>
-          </div>
-          <div className="h-px bg-gray-150" />
-          <table className="w-full border-collapse">
-            <tbody>
-              <tr>
-                <td className="border border-gray-100 p-2 font-semibold bg-gray-50 text-[11px] w-1/3">Code</td>
-                <td className="border border-gray-100 p-2 text-[11px] text-gray-700">CSIT201</td>
-              </tr>
-              <tr>
-                <td className="border border-gray-100 p-2 font-semibold bg-gray-50 text-[11px]">Name</td>
-                <td className="border border-gray-100 p-2 text-[11px] text-gray-700 truncate">Object Oriented Programming</td>
-              </tr>
-              <tr>
-                <td className="border border-gray-100 p-2 font-semibold bg-gray-50 text-[11px]">Credits</td>
-                <td className="border border-gray-100 p-2 text-[11px] text-gray-700">4 Credits</td>
-              </tr>
-            </tbody>
-          </table>
-          <div className="font-bold text-[12px] text-gray-900 mt-1">Objectives</div>
-          <div className="text-gray-500 text-[10px] line-clamp-2 leading-relaxed">
-            1. Learn OOP concepts in Java including Classes, Objects, Inheritance, and Polymorphism.
-          </div>
+      <div className="absolute inset-0 bg-[#f8fafc] p-4 flex flex-col justify-between select-none">
+        <div className="flex items-center justify-between">
+          <span className="bg-blue-50 text-blue-700 text-[9px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider">Syllabus</span>
+          <span className="text-gray-400 text-[9px] font-semibold">CSIT201</span>
+        </div>
+        <div className="my-auto py-2">
+          <div className="text-[15px] font-black text-gray-900 leading-snug">Course Plan & Objectives</div>
+          <div className="text-[11px] text-gray-500 font-semibold mt-1">Object Oriented Programming</div>
+        </div>
+        <div className="flex items-center gap-2 border-t border-gray-100 pt-2 mt-auto">
+          <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[11px]">📘</div>
+          <span className="text-[10px] text-gray-500 font-medium">Session 2024-25 • 4 Credits</span>
         </div>
       </div>
     ),
@@ -62,7 +44,7 @@ const staticCards: StaticCard[] = [
           className="w-full h-full object-cover select-none pointer-events-none"
         />
         <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full bg-red-650 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+          <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
             <Play className="w-5 h-5 text-white fill-white ml-0.5" />
           </div>
         </div>
@@ -72,13 +54,18 @@ const staticCards: StaticCard[] = [
   {
     id: "3", title: "Unit 1 — Overview To Virtualization", subject: "Cloud Computing", type: "NOTES", ext: "PDF", rating: "4.8",
     previewContent: (
-      <div className="absolute inset-0 bg-slate-50 p-4">
-        <div className="w-full h-full bg-white shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-gray-200 rounded-xl flex flex-col items-center justify-center text-center p-5 overflow-hidden select-none">
-          <div className="text-[10px] text-blue-600 font-extrabold uppercase tracking-widest mb-1.5">UNIT - I</div>
-          <div className="text-[16px] font-extrabold text-gray-950 leading-snug mb-3">Overview To Virtualization</div>
-          <div className="h-0.5 w-16 bg-blue-100 mb-3" />
-          <div className="text-[12px] font-medium text-gray-700 italic">Abhirup Khanna</div>
-          <div className="text-[10px] text-gray-400 mt-0.5">Dept. of Cloud Computing</div>
+      <div className="absolute inset-0 bg-[#f8fafc] p-4 flex flex-col justify-between select-none">
+        <div className="flex items-center justify-between">
+          <span className="bg-indigo-50 text-indigo-700 text-[9px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider">Unit-I Notes</span>
+          <span className="text-gray-400 text-[9px] font-semibold">Cloud Comp.</span>
+        </div>
+        <div className="my-auto py-2">
+          <div className="text-[15px] font-black text-gray-900 leading-snug">Overview To Virtualization</div>
+          <div className="text-[11px] text-gray-500 font-semibold mt-1">Detailed Lecture Study Guide</div>
+        </div>
+        <div className="flex items-center gap-2 border-t border-gray-100 pt-2 mt-auto">
+          <div className="w-6 h-6 rounded-full bg-indigo-50 flex items-center justify-center text-[11px]">📝</div>
+          <span className="text-[10px] text-gray-500 font-medium">By Abhirup Khanna</span>
         </div>
       </div>
     ),
@@ -93,7 +80,7 @@ const staticCards: StaticCard[] = [
           className="w-full h-full object-cover select-none pointer-events-none"
         />
         <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full bg-red-650 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+          <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
             <Play className="w-5 h-5 text-white fill-white ml-0.5" />
           </div>
         </div>
@@ -103,16 +90,19 @@ const staticCards: StaticCard[] = [
   {
     id: "6", title: "Collection and Wrapper Class", subject: "Object Oriented Programming", type: "NOTES", ext: "PDF", rating: "4.7",
     previewContent: (
-      <div className="absolute inset-0 bg-slate-50 p-4">
-        <div className="w-full h-full bg-[#FAF9F5] shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-gray-200 rounded-xl flex flex-col items-center justify-center text-center p-5 overflow-hidden select-none">
-          <div className="text-[10px] text-amber-600 font-extrabold uppercase tracking-widest mb-2">STUDY NOTES</div>
-          <div className="text-[16px] font-extrabold text-gray-950 leading-snug">Collection and Wrapper Class</div>
-          <div className="mt-4 flex gap-1.5">
-            {["#DC2626", "#F59E0B", "#10B981", "#2563EB"].map((color, i) => (
-              <div key={i} className="h-2 rounded-full" style={{ width: "24px", background: color }} />
-            ))}
-          </div>
-          <div className="text-[10px] text-gray-400 mt-4">Java Programming Guide</div>
+      <div className="absolute inset-0 bg-[#f8fafc] p-4 flex flex-col justify-between select-none">
+        <div className="flex items-center justify-between">
+          <span className="bg-amber-50 text-amber-700 text-[9px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider">Study Notes</span>
+          <span className="text-gray-400 text-[9px] font-semibold">Java OOP</span>
+        </div>
+        <div className="my-auto py-2">
+          <div className="text-[15px] font-black text-gray-950 leading-snug">Collection & Wrapper Class</div>
+          <div className="text-[11px] text-gray-500 font-semibold mt-1">Core Java Framework Guide</div>
+        </div>
+        <div className="flex gap-1 border-t border-gray-100 pt-2 mt-auto">
+          {["#DC2626", "#F59E0B", "#10B981", "#2563EB"].map((color, i) => (
+            <div key={i} className="h-1.5 rounded-full" style={{ width: "16px", background: color }} />
+          ))}
         </div>
       </div>
     ),
@@ -127,7 +117,7 @@ const staticCards: StaticCard[] = [
           className="w-full h-full object-cover select-none pointer-events-none"
         />
         <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full bg-red-650 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+          <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
             <Play className="w-5 h-5 text-white fill-white ml-0.5" />
           </div>
         </div>
@@ -144,7 +134,7 @@ const staticCards: StaticCard[] = [
           className="w-full h-full object-cover select-none pointer-events-none"
         />
         <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full bg-red-650 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+          <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
             <Play className="w-5 h-5 text-white fill-white ml-0.5" />
           </div>
         </div>
@@ -161,7 +151,7 @@ const staticCards: StaticCard[] = [
           className="w-full h-full object-cover select-none pointer-events-none"
         />
         <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full bg-red-650 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+          <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
             <Play className="w-5 h-5 text-white fill-white ml-0.5" />
           </div>
         </div>
@@ -178,7 +168,7 @@ function TickerCard({ card }: { card: StaticCard }) {
     <div className="flex-shrink-0 select-none cursor-default" style={{ width: "240px" }}>
       <div className="relative rounded-xl overflow-hidden bg-white border border-gray-200/80 h-full flex flex-col hover:-translate-y-1.5 hover:shadow-[0_12px_24px_rgba(0,0,0,0.06)] transition-all duration-300">
         {/* Thumbnail preview container */}
-        <div className="relative overflow-hidden w-full bg-slate-50" style={{ aspectRatio: "3/4" }}>
+        <div className="relative overflow-hidden w-full bg-slate-50" style={{ aspectRatio: "16/9" }}>
           {card.previewContent}
 
           {/* Type tag/badge for PDFs */}
