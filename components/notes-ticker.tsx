@@ -18,18 +18,18 @@ const staticCards: StaticCard[] = [
   {
     id: "1", title: "Course Content", subject: "Object Oriented Programming", type: "SYLLABUS", ext: "PDF", rating: "5.0",
     previewContent: (
-      <div className="absolute inset-0 bg-[#f8fafc] p-4 flex flex-col justify-between select-none">
+      <div className="absolute inset-0 bg-[#f8fafc] p-5 flex flex-col justify-between select-none">
         <div className="flex items-center justify-between">
-          <span className="bg-blue-50 text-blue-700 text-[9px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider">Syllabus</span>
-          <span className="text-gray-400 text-[9px] font-semibold">CSIT201</span>
+          <span className="bg-blue-50 text-blue-700 text-[10px] font-extrabold px-3 py-1 rounded-md uppercase tracking-wider">Syllabus</span>
+          <span className="text-gray-400 text-[10px] font-semibold">CSIT201</span>
         </div>
         <div className="my-auto py-2">
-          <div className="text-[15px] font-black text-gray-900 leading-snug">Course Plan & Objectives</div>
-          <div className="text-[11px] text-gray-500 font-semibold mt-1">Object Oriented Programming</div>
+          <div className="text-[18px] font-black text-gray-900 leading-snug">Course Plan & Objectives</div>
+          <div className="text-[13px] text-gray-500 font-semibold mt-1">Object Oriented Programming</div>
         </div>
-        <div className="flex items-center gap-2 border-t border-gray-100 pt-2 mt-auto">
-          <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[11px]">📘</div>
-          <span className="text-[10px] text-gray-500 font-medium">Session 2024-25 • 4 Credits</span>
+        <div className="flex items-center gap-2.5 border-t border-gray-100 pt-2.5 mt-auto">
+          <div className="w-7 h-7 rounded-full bg-blue-50 flex items-center justify-center text-[13px]">📘</div>
+          <span className="text-[11px] text-gray-500 font-medium">Session 2024-25 • 4 Credits</span>
         </div>
       </div>
     ),
@@ -44,8 +44,8 @@ const staticCards: StaticCard[] = [
           className="w-full h-full object-cover select-none pointer-events-none"
         />
         <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
-            <Play className="w-5 h-5 text-white fill-white ml-0.5" />
+          <div className="w-14 h-14 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+            <Play className="w-6 h-6 text-white fill-white ml-0.5" />
           </div>
         </div>
       </div>
@@ -54,18 +54,18 @@ const staticCards: StaticCard[] = [
   {
     id: "3", title: "Unit 1 — Overview To Virtualization", subject: "Cloud Computing", type: "NOTES", ext: "PDF", rating: "4.8",
     previewContent: (
-      <div className="absolute inset-0 bg-[#f8fafc] p-4 flex flex-col justify-between select-none">
+      <div className="absolute inset-0 bg-[#f8fafc] p-5 flex flex-col justify-between select-none">
         <div className="flex items-center justify-between">
-          <span className="bg-indigo-50 text-indigo-700 text-[9px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider">Unit-I Notes</span>
-          <span className="text-gray-400 text-[9px] font-semibold">Cloud Comp.</span>
+          <span className="bg-indigo-50 text-indigo-700 text-[10px] font-extrabold px-3 py-1 rounded-md uppercase tracking-wider">Unit-I Notes</span>
+          <span className="text-gray-400 text-[10px] font-semibold">Cloud Comp.</span>
         </div>
         <div className="my-auto py-2">
-          <div className="text-[15px] font-black text-gray-900 leading-snug">Overview To Virtualization</div>
-          <div className="text-[11px] text-gray-500 font-semibold mt-1">Detailed Lecture Study Guide</div>
+          <div className="text-[18px] font-black text-gray-900 leading-snug">Overview To Virtualization</div>
+          <div className="text-[13px] text-gray-500 font-semibold mt-1">Detailed Lecture Study Guide</div>
         </div>
-        <div className="flex items-center gap-2 border-t border-gray-100 pt-2 mt-auto">
-          <div className="w-6 h-6 rounded-full bg-indigo-50 flex items-center justify-center text-[11px]">📝</div>
-          <span className="text-[10px] text-gray-500 font-medium">By Abhirup Khanna</span>
+        <div className="flex items-center gap-2.5 border-t border-gray-100 pt-2.5 mt-auto">
+          <div className="w-7 h-7 rounded-full bg-indigo-50 flex items-center justify-center text-[13px]">📝</div>
+          <span className="text-[11px] text-gray-500 font-medium">By Abhirup Khanna</span>
         </div>
       </div>
     ),
@@ -80,8 +80,8 @@ const staticCards: StaticCard[] = [
           className="w-full h-full object-cover select-none pointer-events-none"
         />
         <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
-            <Play className="w-5 h-5 text-white fill-white ml-0.5" />
+          <div className="w-14 h-14 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+            <Play className="w-6 h-6 text-white fill-white ml-0.5" />
           </div>
         </div>
       </div>
@@ -90,18 +90,18 @@ const staticCards: StaticCard[] = [
   {
     id: "6", title: "Collection and Wrapper Class", subject: "Object Oriented Programming", type: "NOTES", ext: "PDF", rating: "4.7",
     previewContent: (
-      <div className="absolute inset-0 bg-[#f8fafc] p-4 flex flex-col justify-between select-none">
+      <div className="absolute inset-0 bg-[#f8fafc] p-5 flex flex-col justify-between select-none">
         <div className="flex items-center justify-between">
-          <span className="bg-amber-50 text-amber-700 text-[9px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider">Study Notes</span>
-          <span className="text-gray-400 text-[9px] font-semibold">Java OOP</span>
+          <span className="bg-amber-50 text-amber-700 text-[10px] font-extrabold px-3 py-1 rounded-md uppercase tracking-wider">Study Notes</span>
+          <span className="text-gray-400 text-[10px] font-semibold">Java OOP</span>
         </div>
         <div className="my-auto py-2">
-          <div className="text-[15px] font-black text-gray-950 leading-snug">Collection & Wrapper Class</div>
-          <div className="text-[11px] text-gray-500 font-semibold mt-1">Core Java Framework Guide</div>
+          <div className="text-[18px] font-black text-gray-950 leading-snug">Collection & Wrapper Class</div>
+          <div className="text-[13px] text-gray-500 font-semibold mt-1">Core Java Framework Guide</div>
         </div>
-        <div className="flex gap-1 border-t border-gray-100 pt-2 mt-auto">
+        <div className="flex gap-1.5 border-t border-gray-100 pt-2.5 mt-auto">
           {["#DC2626", "#F59E0B", "#10B981", "#2563EB"].map((color, i) => (
-            <div key={i} className="h-1.5 rounded-full" style={{ width: "16px", background: color }} />
+            <div key={i} className="h-2 rounded-full" style={{ width: "20px", background: color }} />
           ))}
         </div>
       </div>
@@ -117,8 +117,8 @@ const staticCards: StaticCard[] = [
           className="w-full h-full object-cover select-none pointer-events-none"
         />
         <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
-            <Play className="w-5 h-5 text-white fill-white ml-0.5" />
+          <div className="w-14 h-14 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+            <Play className="w-6 h-6 text-white fill-white ml-0.5" />
           </div>
         </div>
       </div>
@@ -134,8 +134,8 @@ const staticCards: StaticCard[] = [
           className="w-full h-full object-cover select-none pointer-events-none"
         />
         <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
-            <Play className="w-5 h-5 text-white fill-white ml-0.5" />
+          <div className="w-14 h-14 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+            <Play className="w-6 h-6 text-white fill-white ml-0.5" />
           </div>
         </div>
       </div>
@@ -151,8 +151,8 @@ const staticCards: StaticCard[] = [
           className="w-full h-full object-cover select-none pointer-events-none"
         />
         <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
-            <Play className="w-5 h-5 text-white fill-white ml-0.5" />
+          <div className="w-14 h-14 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+            <Play className="w-6 h-6 text-white fill-white ml-0.5" />
           </div>
         </div>
       </div>
@@ -165,7 +165,7 @@ function TickerCard({ card }: { card: StaticCard }) {
   const isVideo = card.type === "VIDEOS"
 
   return (
-    <div className="flex-shrink-0 select-none cursor-default" style={{ width: "240px" }}>
+    <div className="flex-shrink-0 select-none cursor-default" style={{ width: "320px" }}>
       <div className="relative rounded-xl overflow-hidden bg-white border border-gray-200/80 h-full flex flex-col hover:-translate-y-1.5 hover:shadow-[0_12px_24px_rgba(0,0,0,0.06)] transition-all duration-300">
         {/* Thumbnail preview container */}
         <div className="relative overflow-hidden w-full bg-slate-50" style={{ aspectRatio: "16/9" }}>
@@ -173,14 +173,14 @@ function TickerCard({ card }: { card: StaticCard }) {
 
           {/* Type tag/badge for PDFs */}
           {!isVideo && (
-            <div className="absolute bottom-2.5 left-2.5 bg-red-600 text-[8px] text-white font-extrabold px-2 py-0.5 rounded uppercase tracking-wider shadow-sm z-10">
+            <div className="absolute bottom-3 left-3 bg-red-600 text-[9px] text-white font-extrabold px-2.5 py-0.5 rounded uppercase tracking-wider shadow-sm z-10">
               PDF
             </div>
           )}
 
           {/* Rating badge for notes */}
           {!isVideo && card.rating && (
-            <div className="absolute top-2.5 right-2.5 bg-black/60 backdrop-blur-sm text-[8px] text-yellow-400 font-bold px-2 py-0.5 rounded flex items-center gap-0.5 z-10 shadow-sm">
+            <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-sm text-[9px] text-yellow-400 font-bold px-2.5 py-0.5 rounded flex items-center gap-0.5 z-10 shadow-sm">
               <span>★</span>
               <span className="text-white">{card.rating}</span>
             </div>
@@ -188,11 +188,11 @@ function TickerCard({ card }: { card: StaticCard }) {
         </div>
 
         {/* Title bar — white background with dark text */}
-        <div className="px-3 py-3 bg-white border-t border-gray-100 flex-grow flex flex-col justify-center">
-          <h4 className="text-[12px] font-bold text-gray-800 leading-snug line-clamp-1">
+        <div className="px-4 py-4 bg-white border-t border-gray-100 flex-grow flex flex-col justify-center">
+          <h4 className="text-[14px] font-bold text-gray-800 leading-snug line-clamp-1">
             {card.title}
           </h4>
-          <span className="text-[10px] text-gray-500 mt-0.5 block truncate">
+          <span className="text-[11px] text-gray-500 mt-1 block truncate">
             {card.subject}
           </span>
         </div>
