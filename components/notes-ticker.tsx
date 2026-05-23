@@ -34,29 +34,13 @@ const staticCards: StaticCard[] = [
     ),
   },
   {
-    id: "2", title: "Unit 1 — Overview To Virtualization", subject: "Cloud Computing", type: "NOTES", ext: "PDF", rating: "4.8",
-    previewContent: (
-      <div className="absolute inset-0 bg-slate-50 p-1.5">
-        <div className="w-full h-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-gray-200/60 rounded flex flex-col items-center justify-center text-center p-2 overflow-hidden select-none">
-          <div className="text-[4px] text-gray-400 mb-0.5 uppercase tracking-widest">Unit-I</div>
-          <div className="text-[7px] font-bold text-gray-900 leading-snug mb-1">Overview To Virtualization</div>
-          <div className="h-px w-6 bg-gray-300 mb-1" />
-          <div className="text-[5px] text-gray-500 italic">Abhirup Khanna</div>
-          <div className="text-[4px] text-gray-400">Dept. of Cloud</div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "3", title: "Docker Tutorial for beginners - Complete One Shot", subject: "Containerization & DevOps", type: "VIDEOS", ext: "MP4",
+    id: "2", title: "Docker Tutorial for beginners - Complete One Shot", subject: "Containerization & DevOps", type: "VIDEOS", ext: "MP4",
     previewContent: (
       <div className="absolute inset-0 bg-zinc-950 flex flex-col justify-between p-1.5 overflow-hidden text-white font-sans select-none">
-        {/* Banner header */}
         <div className="bg-yellow-400 text-black text-[4px] font-bold py-0.5 px-1 rounded-sm w-fit uppercase">
           Docker & Containerization
         </div>
         
-        {/* Main section */}
         <div className="flex items-center justify-between gap-1 my-auto">
           <div className="flex flex-col gap-0.5 min-w-0">
             <div className="bg-blue-600 text-white font-extrabold text-[8px] px-1 rounded w-fit italic tracking-tighter">
@@ -72,14 +56,12 @@ const staticCards: StaticCard[] = [
           </div>
         </div>
 
-        {/* Play button overlay */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
             <Play className="w-2.5 h-2.5 text-white fill-white ml-0.5" />
           </div>
         </div>
 
-        {/* Duration badge */}
         <div className="absolute bottom-1 right-1 bg-black/80 text-[5px] text-white px-1 py-0.5 rounded font-mono font-bold">
           2:06:05
         </div>
@@ -87,21 +69,21 @@ const staticCards: StaticCard[] = [
     ),
   },
   {
-    id: "4", title: "Containerization Overview", subject: "Cloud Computing", type: "NOTES", ext: "PDF", rating: "4.5",
+    id: "3", title: "Unit 1 — Overview To Virtualization", subject: "Cloud Computing", type: "NOTES", ext: "PDF", rating: "4.8",
     previewContent: (
       <div className="absolute inset-0 bg-slate-50 p-1.5">
-        <div className="w-full h-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-gray-200/60 rounded p-2 overflow-hidden select-none">
-          <div className="text-[8px] font-bold text-gray-900 italic mb-1">Containerization</div>
-          <div className="space-y-1">
-            <div className="flex gap-0.5 text-[4px] text-gray-600"><span className="text-gray-400">•</span><span>Applications package in lightweight containers.</span></div>
-            <div className="flex gap-0.5 text-[4px] text-gray-600"><span className="text-gray-400">•</span><span>Run consistently across environments.</span></div>
-          </div>
+        <div className="w-full h-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-gray-200/60 rounded flex flex-col items-center justify-center text-center p-2 overflow-hidden select-none">
+          <div className="text-[4px] text-gray-400 mb-0.5 uppercase tracking-widest">Unit-I</div>
+          <div className="text-[7px] font-bold text-gray-900 leading-snug mb-1">Overview To Virtualization</div>
+          <div className="h-px w-6 bg-gray-300 mb-1" />
+          <div className="text-[5px] text-gray-500 italic">Abhirup Khanna</div>
+          <div className="text-[4px] text-gray-400">Dept. of Cloud</div>
         </div>
       </div>
     ),
   },
   {
-    id: "5", title: "What is DevOps? Why DevOps? Day to day tasks", subject: "DevOps & Cloud Systems", type: "VIDEOS", ext: "MP4",
+    id: "4", title: "What is DevOps? Why DevOps? Day to day tasks", subject: "DevOps & Cloud Systems", type: "VIDEOS", ext: "MP4",
     previewContent: (
       <div className="absolute inset-0 bg-gradient-to-r from-teal-500 to-indigo-500 flex flex-col justify-between p-1.5 overflow-hidden text-white font-sans select-none">
         <div className="flex justify-between items-start">
@@ -123,14 +105,12 @@ const staticCards: StaticCard[] = [
           </div>
         </div>
 
-        {/* Play button overlay */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
             <Play className="w-2.5 h-2.5 text-white fill-white ml-0.5" />
           </div>
         </div>
 
-        {/* Duration badge */}
         <div className="absolute bottom-1 right-1 bg-black/80 text-[5px] text-white px-1 py-0.5 rounded font-mono font-bold">
           1:15:30
         </div>
@@ -138,7 +118,7 @@ const staticCards: StaticCard[] = [
     ),
   },
   {
-    id: "6", title: "Collection and Wrapper Class", subject: "Object Oriented Programming", type: "NOTES", ext: "PDF", rating: "4.7",
+    id: "5", title: "Collection and Wrapper Class", subject: "Object Oriented Programming", type: "NOTES", ext: "PDF", rating: "4.7",
     previewContent: (
       <div className="absolute inset-0 bg-slate-50 p-1.5">
         <div className="w-full h-full bg-[#F5F5F0] shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-gray-200/60 rounded flex flex-col items-center justify-center text-center p-2 overflow-hidden select-none">
@@ -149,10 +129,58 @@ const staticCards: StaticCard[] = [
     ),
   },
   {
-    id: "7", title: "Compiler Design Introduction", subject: "Compiler Design & Automata", type: "VIDEOS", ext: "MP4",
+    id: "6", title: "AI & ML Free Roadmap", subject: "Artificial Intelligence & ML", type: "VIDEOS", ext: "MP4",
+    previewContent: (
+      <div className="absolute inset-0 bg-gradient-to-br from-[#b45309] to-[#78350f] flex flex-col justify-between p-1.5 overflow-hidden text-white font-sans select-none">
+        <div className="text-[12px] opacity-80 leading-none">🧠</div>
+        
+        <div className="flex items-end justify-between gap-1 my-auto h-full">
+          <div className="flex flex-col justify-center min-w-0 h-full pb-1">
+            <span className="text-yellow-400 font-extrabold text-[10px] leading-tight tracking-tighter uppercase">AI & ML</span>
+            <span className="text-white font-extrabold text-[8px] leading-tight uppercase">FREE</span>
+            <span className="text-white font-extrabold text-[8px] leading-none uppercase">ROADMAP</span>
+          </div>
+          
+          <div className="w-6 h-6 rounded-full border border-yellow-400 bg-zinc-800 overflow-hidden shrink-0 flex items-center justify-center text-[6px]">
+            🎧👨‍💼
+          </div>
+        </div>
+
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+            <Play className="w-2.5 h-2.5 text-white fill-white ml-0.5" />
+          </div>
+        </div>
+
+        <div className="absolute bottom-1 right-1 bg-black/80 text-[5px] text-white px-1 py-0.5 rounded font-mono font-bold">
+          1:42:15
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "7", title: "Data Structures — Trees & Graphs", subject: "Data Structures", type: "NOTES", ext: "PDF", rating: "4.6",
+    previewContent: (
+      <div className="absolute inset-0 bg-slate-50 p-1.5">
+        <div className="w-full h-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-gray-200/60 rounded p-1.5 overflow-hidden select-none">
+          <div className="text-[6px] font-bold text-gray-900 mb-0.5">Binary Search Trees</div>
+          <div className="flex items-center justify-center mt-1">
+            <div className="flex flex-col items-center gap-0.5 text-[4px] text-gray-700">
+              <div className="w-3.5 h-3.5 rounded-full bg-blue-100 border border-blue-300 flex items-center justify-center font-bold text-[4px]">8</div>
+              <div className="flex gap-2 mt-0.5">
+                <div className="w-3 h-3 rounded-full bg-green-100 border border-green-300 flex items-center justify-center font-bold text-[3px]">3</div>
+                <div className="w-3 h-3 rounded-full bg-green-100 border border-green-300 flex items-center justify-center font-bold text-[3px]">10</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "8", title: "Compiler Design Introduction", subject: "Compiler Design & Automata", type: "VIDEOS", ext: "MP4",
     previewContent: (
       <div className="absolute inset-0 bg-zinc-900 flex flex-col justify-between p-1.5 overflow-hidden text-white font-sans select-none">
-        {/* Top header banner */}
         <div className="border border-white/20 text-[4px] px-1 py-0.5 rounded text-center font-bold tracking-widest uppercase">
           COMPILER DESIGN
         </div>
@@ -173,14 +201,12 @@ const staticCards: StaticCard[] = [
           </div>
         </div>
 
-        {/* Play button overlay */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
             <Play className="w-2.5 h-2.5 text-white fill-white ml-0.5" />
           </div>
         </div>
 
-        {/* Duration badge */}
         <div className="absolute bottom-1 right-1 bg-black/80 text-[5px] text-white px-1 py-0.5 rounded font-mono font-bold">
           45:12
         </div>
@@ -188,23 +214,25 @@ const staticCards: StaticCard[] = [
     ),
   },
   {
-    id: "8", title: "Generics in Java Development", subject: "Object Oriented Programming", type: "NOTES", ext: "PDF", rating: "4.9",
+    id: "9", title: "DBMS — ER Diagrams", subject: "Database Management", type: "NOTES", ext: "PDF", rating: "4.8",
     previewContent: (
       <div className="absolute inset-0 bg-slate-50 p-1.5">
-        <div className="w-full h-full bg-[#FAFAFA] shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-gray-200/60 rounded flex items-center justify-center text-center p-2 overflow-hidden select-none">
-          <div className="text-[12px] font-bold text-gray-800 tracking-tight">Generics</div>
+        <div className="w-full h-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-gray-200/60 rounded p-2 overflow-hidden select-none">
+          <div className="text-[6px] font-bold text-gray-900 mb-0.5">ER Model</div>
+          <div className="flex items-center justify-center gap-1 mt-2">
+            <div className="w-6 h-3 rounded border border-blue-400 bg-blue-50 flex items-center justify-center text-[3px] font-bold text-blue-700">Student</div>
+            <div className="w-6 h-3 rounded border border-purple-400 bg-purple-50 flex items-center justify-center text-[3px] font-bold text-purple-700">Course</div>
+          </div>
         </div>
       </div>
     ),
   },
   {
-    id: "9", title: "Docker in One Video - Quickstart", subject: "Containerization & Cloud", type: "VIDEOS", ext: "MP4",
+    id: "10", title: "Docker in One Video - Quickstart", subject: "Containerization & Cloud", type: "VIDEOS", ext: "MP4",
     previewContent: (
       <div className="absolute inset-0 bg-gradient-to-b from-[#0f172a] to-[#1e293b] flex flex-col justify-between p-1.5 overflow-hidden text-white font-sans select-none">
-        {/* Top tag */}
         <div className="text-[4px] text-blue-400 font-semibold tracking-wider">ONE-SHOT</div>
         
-        {/* Center content */}
         <div className="text-center my-auto">
           <div className="text-[8px] font-extrabold leading-none text-yellow-400 tracking-tighter">
             DOCKER
@@ -215,64 +243,14 @@ const staticCards: StaticCard[] = [
           <div className="text-[8px] mt-0.5">🐳</div>
         </div>
 
-        {/* Play button overlay */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="w-5 h-5 rounded-full bg-black/60 border border-white/20 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
             <Play className="w-2.5 h-2.5 text-white fill-white ml-0.5" />
           </div>
         </div>
 
-        {/* Duration badge */}
         <div className="absolute bottom-1 right-1 bg-black/85 text-[5px] text-white px-1 py-0.5 rounded font-mono font-bold">
           5:07:06
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "10", title: "Data Structures — Trees & Graphs", subject: "Data Structures", type: "NOTES", ext: "PDF", rating: "4.6",
-    previewContent: (
-      <div className="absolute inset-0 bg-slate-50 p-1.5">
-        <div className="w-full h-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-gray-200/60 rounded p-1.5 overflow-hidden select-none">
-          <div className="text-[6px] font-bold text-gray-900 mb-0.5">Binary Search Trees</div>
-          <div className="flex items-center justify-center mt-1">
-            <div className="flex flex-col items-center gap-0.5 text-[4px] text-gray-700">
-              <div className="w-3.5 h-3.5 rounded-full bg-blue-100 border border-blue-300 flex items-center justify-center font-bold text-[4px]">8</div>
-              <div className="flex gap-2 mt-0.5">
-                <div className="w-3 h-3 rounded-full bg-green-100 border border-green-300 flex items-center justify-center font-bold text-[3px]">3</div>
-                <div className="w-3 h-3 rounded-full bg-green-100 border border-green-300 flex items-center justify-center font-bold text-[3px]">10</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "11", title: "Operating Systems — Process Scheduling", subject: "Operating Systems", type: "NOTES", ext: "PDF", rating: "4.4",
-    previewContent: (
-      <div className="absolute inset-0 bg-slate-50 p-1.5">
-        <div className="w-full h-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-gray-200/60 rounded p-2 overflow-hidden select-none">
-          <div className="text-[6px] font-bold text-gray-900 mb-0.5">Scheduling</div>
-          <table className="w-full border-collapse text-[3px]"><tbody>
-            <tr className="bg-gray-100"><td className="border border-gray-200 p-0.5 font-bold">Algo</td><td className="border border-gray-200 p-0.5 font-bold">Preempt</td></tr>
-            <tr><td className="border border-gray-200 p-0.5">FCFS</td><td className="border border-gray-200 p-0.5">No</td></tr>
-            <tr><td className="border border-gray-200 p-0.5">Round Robin</td><td className="border border-gray-200 p-0.5">Yes</td></tr>
-          </tbody></table>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "12", title: "DBMS — ER Diagrams", subject: "Database Management", type: "NOTES", ext: "PDF", rating: "4.8",
-    previewContent: (
-      <div className="absolute inset-0 bg-slate-50 p-1.5">
-        <div className="w-full h-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-gray-200/60 rounded p-2 overflow-hidden select-none">
-          <div className="text-[6px] font-bold text-gray-900 mb-0.5">ER Model</div>
-          <div className="flex items-center justify-center gap-1 mt-2">
-            <div className="w-6 h-3 rounded border border-blue-400 bg-blue-50 flex items-center justify-center text-[3px] font-bold text-blue-700">Student</div>
-            <div className="w-6 h-3 rounded border border-purple-400 bg-purple-50 flex items-center justify-center text-[3px] font-bold text-purple-700">Course</div>
-          </div>
         </div>
       </div>
     ),
@@ -288,11 +266,7 @@ function TickerCard({ card }: { card: StaticCard }) {
       <div className="relative rounded-xl overflow-hidden bg-white border border-gray-200/80 h-full flex flex-col hover:-translate-y-1.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.06)] transition-all duration-300">
         {/* Thumbnail preview container */}
         <div className="relative overflow-hidden w-full bg-slate-50" style={{ aspectRatio: "3/4" }}>
-          {card.previewContent || (
-            <div className="absolute inset-0 bg-gradient-to-br from-[#2563EB] to-[#60A5FA] flex items-center justify-center">
-              <FileText className="h-6 w-6 text-white/60" strokeWidth={1.5} />
-            </div>
-          )}
+          {card.previewContent}
 
           {/* Type tag/badge for PDFs */}
           {!isVideo && (
