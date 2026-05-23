@@ -3,6 +3,10 @@ import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
 import dynamic from "next/dynamic"
 
+const NotesTicker = dynamic(() => import("@/components/notes-ticker").then(m => ({ default: m.NotesTicker })), {
+  loading: () => <div className="py-6" />,
+})
+
 const Features = dynamic(() => import("@/components/features").then(m => ({ default: m.Features })), {
   loading: () => <div className="py-20" />,
 })
@@ -25,6 +29,7 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
+        <NotesTicker />
         <ProblemSection />
         <Features />
         <HowItWorks />

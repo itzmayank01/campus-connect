@@ -1,5 +1,5 @@
 provider "aws" {
-  region = "ap-south-1" 
+  region = "ap-south-1"
 }
 
 resource "aws_sns_topic" "exam_notifications" {
@@ -38,7 +38,7 @@ resource "aws_iam_user_policy" "ses_publish_policy" {
     Version = "2012-10-17"
     Statement = [
       {
-        Action   = [
+        Action = [
           "ses:SendEmail",
           "ses:SendRawEmail",
           "ses:VerifyEmailIdentity"

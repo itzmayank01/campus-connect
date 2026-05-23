@@ -1,7 +1,14 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
-export async function createClient() {
+const isMock = !process.env.NEXT_PUBLIC_SUPABASE_URL || 
+               process.env.NEXT_PUBLIC_SUPABASE_URL.includes("dugdeupscxhnazbhsyur");
+
+export async function createClient(): Promise<any> {
+  if (isMock) {
+    return createMockServerClient();
+  }
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -35,3 +42,27 @@ export async function createClient() {
     }
   );
 }
+
+function createMockServerClient(): any {
+  return {
+    auth: {
+      async getUser() {
+        const cookieStore = await cookies();
+        const sessionCookie = cookieStore.get("cc_session")?.value;
+        if (sessionCookie) {
+          try {
+            const user = JSON.parse(decodeURIComponent(sessionCookie));
+            return { data: { user }, error: null };
+          } catch {}
+        }
+        return { data: { user: null }, error: { message: "No session" } };
+      },
+      async signOut() {
+        const cookieStore = await cookies();
+        cookieStore.delete("cc_session");
+        return { error: null };
+      }
+    }
+  };
+}
+

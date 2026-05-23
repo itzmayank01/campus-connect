@@ -210,6 +210,22 @@
   animation: fade-up-in 0.5s ease-out forwards;
 }
 
+/* ── Notes Ticker Marquee ── */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.notes-ticker-track {
+  animation: marquee-scroll 60s linear infinite;
+  will-change: transform;
+}
+
+.notes-ticker-track:hover,
+.group:hover .notes-ticker-track {
+  animation-play-state: paused;
+}
+
 /* ── Card utility ── */
 .cc-card {
   background: var(--cc-surface);
@@ -229,7 +245,8 @@
   .animate-wiggle,
   .animate-pulse-glow,
   .animate-pulse-dot,
-  .animate-fade-up {
+  .animate-fade-up,
+  .notes-ticker-track {
     animation: none !important;
   }
   * {

@@ -164,6 +164,9 @@ export default async function DashboardPage() {
       downloads: resource.downloadCount,
       uploaderName: resource.uploader?.name || "Unknown",
       isYoutube: resource.mimeType === 'youtube',
+      mimeType: resource.mimeType || "",
+      resourceUrl: resource.resourceUrl || null,
+      youtubeThumbnail: resource.youtubeThumbnail || null,
     }))
   ]
 

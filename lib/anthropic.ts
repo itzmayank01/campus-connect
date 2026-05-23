@@ -1,6 +1,8 @@
 import { GoogleGenerativeAI, HarmCategory, HarmBlockThreshold } from "@google/generative-ai"
+import { BedrockRuntimeClient, ConverseCommand } from "@aws-sdk/client-bedrock-runtime"
 
 let genAI: GoogleGenerativeAI | null = null
+let bedrockClient: BedrockRuntimeClient | null = null
 
 function getClient(): GoogleGenerativeAI | null {
   if (!process.env.GEMINI_API_KEY) {
@@ -12,6 +14,26 @@ function getClient(): GoogleGenerativeAI | null {
     console.log("[AI] Gemini client initialized with key:", process.env.GEMINI_API_KEY?.slice(0, 8) + "...")
   }
   return genAI
+}
+
+function getBedrockClient(): BedrockRuntimeClient | null {
+  const accessKey = process.env.AWS_ACCESS_KEY_ID
+  const secretKey = process.env.AWS_SECRET_ACCESS_KEY
+  if (!accessKey || !secretKey) {
+    console.warn("[AI] AWS credentials are not set — Bedrock disabled")
+    return null
+  }
+  if (!bedrockClient) {
+    bedrockClient = new BedrockRuntimeClient({
+      region: "eu-north-1", // Using region eu-north-1 as requested for Claude Opus 4.7
+      credentials: {
+        accessKeyId: accessKey,
+        secretAccessKey: secretKey,
+      }
+    })
+    console.log("[AI] Bedrock client initialized in eu-north-1")
+  }
+  return bedrockClient
 }
 
 const AI_TIMEOUT_MS = 30000 // 30 seconds
@@ -32,9 +54,69 @@ export async function callAI(
   userMessage: string,
   fileAttachment?: { buffer: Buffer; mimeType: string }
 ): Promise<string | null> {
+  // 1. Try AWS Bedrock Claude Opus first
+  const bedrock = getBedrockClient()
+  if (bedrock) {
+    try {
+      console.log("[AI] Trying Bedrock Claude Opus...")
+      const modelId = "arn:aws:bedrock:eu-north-1:616551057703:inference-profile/global.anthropic.claude-opus-4-7"
+      
+      const contentParts: any[] = [{ text: userMessage }]
+      
+      // If there is an image, convert to Bedrock image format
+      if (fileAttachment && fileAttachment.buffer.length < 19 * 1024 * 1024) {
+        const mime = fileAttachment.mimeType
+        let format: "png" | "jpeg" | "webp" | "gif" | null = null
+        if (mime.includes("png")) format = "png"
+        else if (mime.includes("jpeg")) format = "jpeg"
+        else if (mime.includes("webp")) format = "webp"
+        else if (mime.includes("gif")) format = "gif"
+        
+        if (format) {
+          contentParts.unshift({
+            image: {
+              format,
+              source: {
+                bytes: fileAttachment.buffer
+              }
+            }
+          })
+          console.log(`[AI] Attaching image to Bedrock: ${mime}`)
+        }
+      }
+
+      const command = new ConverseCommand({
+        modelId,
+        messages: [
+          {
+            role: "user",
+            content: contentParts
+          }
+        ],
+        system: [
+          { text: systemPrompt }
+        ],
+        inferenceConfig: {
+          maxTokens: 4000,
+          stopSequences: []
+        }
+      })
+
+      const response = await bedrock.send(command)
+      const text = response.output?.message?.content?.[0]?.text
+      if (text) {
+        console.log(`[AI] Bedrock Claude Opus success (${text.length} chars)`)
+        return text
+      }
+    } catch (error: any) {
+      console.error("[AI] Bedrock Claude Opus failed, falling back to Gemini:", error.message || error)
+    }
+  }
+
+  // 2. Fallback to Gemini
   const client = getClient()
   if (!client) {
-    console.warn("[AI] No client — GEMINI_API_KEY not set")
+    console.warn("[AI] No Gemini client — GEMINI_API_KEY not set")
     return null
   }
 
@@ -57,12 +139,12 @@ export async function callAI(
         mimeType: fileAttachment.mimeType,
       }
     })
-    console.log(`[AI] Attaching file inline: ${fileAttachment.mimeType} (${Math.round(fileAttachment.buffer.length/1024)}KB)`)
+    console.log(`[AI] Attaching file inline to Gemini: ${fileAttachment.mimeType} (${Math.round(fileAttachment.buffer.length/1024)}KB)`)
   }
 
   for (const modelName of MODELS) {
     try {
-      console.log(`[AI] Trying model: ${modelName}`)
+      console.log(`[AI] Trying Gemini model: ${modelName}`)
       const model = client.getGenerativeModel({ model: modelName })
 
       const result = await Promise.race([
@@ -99,5 +181,6 @@ export async function callAI(
 }
 
 export function isAiConfigured(): boolean {
-  return !!process.env.GEMINI_API_KEY
+  return !!process.env.GEMINI_API_KEY || (!!process.env.AWS_ACCESS_KEY_ID && !!process.env.AWS_SECRET_ACCESS_KEY)
 }
+

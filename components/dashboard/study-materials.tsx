@@ -1,8 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Download, FileText, Video, HelpCircle, BookOpen, Search, ArrowRight, Play, FileArchive, File } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Download, FileText, Video, HelpCircle, BookOpen, Search, ArrowRight, Play, FileArchive, File, Eye } from "lucide-react"
 import { useRouter } from "next/navigation"
 
 type MaterialType = "notes" | "question_papers" | "videos" | "reference" | "syllabus" | "all"
@@ -16,24 +15,111 @@ interface Material {
   size: string
   semester: string | number
   downloads: number
+  uploaderName?: string
+  isYoutube?: boolean
+  mimeType?: string
+  resourceUrl?: string | null
+  youtubeThumbnail?: string | null
 }
 
 interface StudyMaterialsProps {
   initialMaterials?: Material[]
 }
 
-const tabs: { label: string; value: MaterialType; icon: React.ElementType }[] = [
-  { label: "Notes", value: "notes", icon: FileText },
-  { label: "Question Papers", value: "question_papers", icon: HelpCircle },
-  { label: "Videos", value: "videos", icon: Video },
-  { label: "Syllabus", value: "syllabus", icon: BookOpen },
-  { label: "Reference", value: "reference", icon: BookOpen },
+const tabs: { label: string; value: MaterialType; icon: React.ElementType; color: string }[] = [
+  { label: "Notes", value: "notes", icon: FileText, color: "#2563EB" },
+  { label: "Question Papers", value: "question_papers", icon: HelpCircle, color: "#D97706" },
+  { label: "Videos", value: "videos", icon: Video, color: "#DC2626" },
+  { label: "Syllabus", value: "syllabus", icon: BookOpen, color: "#7C3AED" },
+  { label: "Reference", value: "reference", icon: BookOpen, color: "#059669" },
 ]
 
-const formatColors: Record<string, string> = {
-  PDF: "bg-red-50 text-red-600 border-red-100",
-  MP4: "bg-blue-50 text-blue-600 border-blue-100",
-  DOC: "bg-indigo-50 text-indigo-600 border-indigo-100",
+const typeGradients: Record<string, string> = {
+  notes: "from-[#2563EB] to-[#60A5FA]",
+  question_papers: "from-[#D97706] to-[#FCD34D]",
+  videos: "from-[#DC2626] to-[#F87171]",
+  syllabus: "from-[#7C3AED] to-[#A78BFA]",
+  reference: "from-[#059669] to-[#34D399]",
+}
+
+/* ── Material Card — shows real PDF / video thumbnails ──── */
+function MaterialCard({ material, gradient, onNavigate }: { material: Material; gradient: string; onNavigate: () => void }) {
+  const isPdf = material.mimeType?.includes("pdf") || material.format === "PDF"
+  const isImage = material.mimeType?.startsWith("image/")
+  const isYoutube = material.isYoutube
+  const previewSrc = material.resourceUrl || null
+
+  return (
+    <div onClick={onNavigate} className="cursor-pointer group/card">
+      <div className="relative rounded-xl overflow-hidden bg-[#1a1a2e] border border-[rgba(255,255,255,0.06)] hover:border-[rgba(255,255,255,0.2)] hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 h-full flex flex-col">
+        {/* ── Thumbnail ── */}
+        <div className="relative aspect-[4/3] bg-[#0f0f1a] flex items-center justify-center overflow-hidden">
+          {isYoutube && material.youtubeThumbnail ? (
+            /* YouTube thumbnail */
+            <>
+              <img src={material.youtubeThumbnail} alt="" className="w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center shadow-lg">
+                  <Play className="h-5 w-5 text-white fill-white" />
+                </div>
+              </div>
+            </>
+          ) : isPdf && previewSrc ? (
+            /* PDF first page preview */
+            <>
+              <div className="absolute inset-0 bg-white">
+                <iframe
+                  src={`https://docs.google.com/gview?url=${encodeURIComponent(previewSrc)}&embedded=true`}
+                  className="w-[200%] h-[200%] origin-top-left scale-50 border-none pointer-events-none"
+                  loading="lazy"
+                  title={material.title}
+                />
+              </div>
+              <div className="absolute inset-0 bg-black/0 group-hover/card:bg-black/30 flex items-center justify-center opacity-0 group-hover/card:opacity-100 transition-all">
+                <div className="flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold text-[#1a1a2e] shadow-lg">
+                  <Eye className="h-3 w-3" /> Preview
+                </div>
+              </div>
+              <div className="absolute bottom-1.5 left-1.5 rounded bg-red-600 px-1.5 py-0.5 text-[8px] font-bold text-white shadow">PDF</div>
+            </>
+          ) : isImage && previewSrc ? (
+            /* Image preview */
+            <>
+              <img src={previewSrc} alt="" className="w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-black/0 group-hover/card:bg-black/30 flex items-center justify-center opacity-0 group-hover/card:opacity-100 transition-all">
+                <div className="flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold text-[#1a1a2e] shadow-lg">
+                  <Eye className="h-3 w-3" /> View
+                </div>
+              </div>
+            </>
+          ) : (
+            /* Gradient fallback */
+            <div className={`absolute inset-0 bg-gradient-to-br ${gradient} flex items-center justify-center`}>
+              <div className="flex flex-col items-center gap-2 text-white/90">
+                <div className="w-10 h-10 rounded-lg bg-white/15 flex items-center justify-center">
+                  {material.format === "ZIP" ? <FileArchive className="h-5 w-5 text-white" strokeWidth={1.5} /> : <FileText className="h-5 w-5 text-white" strokeWidth={1.5} />}
+                </div>
+                <span className="text-xs font-bold tracking-widest uppercase">{material.format}</span>
+              </div>
+              <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover/card:opacity-100 transition-opacity">
+                <div className="flex items-center gap-1 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold text-[#1a1a2e] shadow">
+                  <Eye className="h-3 w-3" /> View
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* ── Label ── */}
+        <div className="px-3 py-2.5 bg-[#1a1a2e]">
+          <h4 className="text-[12px] font-semibold text-white/90 leading-snug line-clamp-1">
+            {material.title}
+          </h4>
+          <p className="text-[10px] text-white/40 mt-0.5">{material.subject} • {material.size}</p>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export function StudyMaterials({ initialMaterials = [] }: StudyMaterialsProps) {
@@ -50,7 +136,6 @@ export function StudyMaterials({ initialMaterials = [] }: StudyMaterialsProps) {
         const typeQuery = activeTab === 'all' ? '' : `&type=${activeTab}`
         const searchTarget = targetQuery ? `&query=${encodeURIComponent(targetQuery)}` : ''
         const url = `/api/dashboard/recommendations?${typeQuery}${searchTarget}`
-        
         const res = await fetch(url)
         if (res.ok) {
           const data = await res.json()
@@ -65,49 +150,32 @@ export function StudyMaterials({ initialMaterials = [] }: StudyMaterialsProps) {
     fetchRecs()
   }, [activeTab, targetQuery])
 
-  const filtered = initialMaterials.filter((m) => m.type === activeTab)
-
-  const getIconConfig = (type: string, mime: string) => {
-    if (type.toLowerCase() === 'videos' || mime === 'youtube') return { bg: 'bg-[#EDE9FE]', icon: Play, text: 'text-purple-500' }
-    if (mime?.includes('zip') || mime?.includes('archive')) return { bg: 'bg-[#FEF9C3]', icon: FileArchive, text: 'text-yellow-600' }
-    if (type.toLowerCase() === 'notes') return { bg: 'bg-[#DBEAFE]', icon: FileText, text: 'text-blue-500' }
-    if (mime?.includes('pdf') || type.toLowerCase() === 'question_papers') return { bg: 'bg-[#FEE2E2]', icon: File, text: 'text-red-500' }
-    return { bg: 'bg-[#F1F5F9]', icon: File, text: 'text-slate-500' }
-  }
-
+  const filtered = initialMaterials.filter((m) => m.type === activeTab).slice(0, 4)
+  const gradient = typeGradients[activeTab] || typeGradients.notes
   const isRecMode = recommendation?.has_recommendation
 
   return (
-    <div className="rounded-2xl bg-white border border-[#F1F5F9] p-6 shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
+    <div className="rounded-2xl bg-white border border-[#F1F5F9] p-5 sm:p-6 shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-3">
-          <h2 className="text-base font-bold text-[#0F1117] font-display">Study Materials</h2>
-          {isRecMode && (
-            <span className="bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E40AF] text-[10px] rounded-full px-2 py-0.5 font-bold tracking-wide">
-              ✨ Personalized
-            </span>
-          )}
-        </div>
-        <button 
-          onClick={() => router.push('/dashboard/study-materials')}
-          className="text-sm font-semibold text-[#4F8EF7] hover:text-[#3B7AE0] transition-colors duration-150"
-        >
+        <h2 className="text-base font-bold text-[#0F1117] font-display">Study Materials</h2>
+        <button onClick={() => router.push('/dashboard/study-materials')} className="text-sm font-semibold text-[#4F8EF7] hover:text-[#3B7AE0] transition-colors">
           See All →
         </button>
       </div>
 
       {/* Tab Pills */}
-      <div className="flex gap-2 overflow-x-auto pb-4 mb-1">
+      <div className="flex gap-2 overflow-x-auto pb-4 scrollbar-hide" style={{ scrollbarWidth: "none" }}>
         {tabs.map((tab) => (
           <button
             key={tab.value}
             onClick={() => setActiveTab(tab.value)}
-            className={`flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-medium whitespace-nowrap transition-all duration-150 ${
+            className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition-all duration-150 ${
               activeTab === tab.value
-                ? "bg-[#4F8EF7] text-white shadow-[0_2px_8px_rgba(79,142,247,0.3)]"
-                : "bg-[#F8FAFC] text-[#64748B] border border-[#E2E8F0] hover:bg-[#F1F5F9] hover:text-[#334155]"
+                ? "text-white shadow-md"
+                : "bg-[#F8FAFC] text-[#64748B] border border-[#E2E8F0] hover:bg-[#F1F5F9]"
             }`}
+            style={activeTab === tab.value ? { backgroundColor: tab.color } : {}}
           >
             <tab.icon className="h-3.5 w-3.5" />
             {tab.label}
@@ -115,90 +183,41 @@ export function StudyMaterials({ initialMaterials = [] }: StudyMaterialsProps) {
         ))}
       </div>
 
-      {/* Content */}
-      <div className="min-h-[200px] relative">
+      {/* Dark container with 4-col grid */}
+      <div className="rounded-xl bg-[#12121f] p-4 min-h-[180px]">
         {/* Recommendation Mode */}
         {isRecMode && !loading && (
-          <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-            {/* Trigger Card */}
-            <div className="bg-[#EFF6FF] border border-[#BFDBFE] border-l-4 border-l-[#3B82F6] rounded-[10px] p-[12px_16px] mb-3">
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-1.5 text-[12px] text-[#64748B]">
-                  <Search className="w-3.5 h-3.5" /> Based on your searches
-                </div>
-                <div className="text-[13px] font-semibold text-[#1E40AF]">
-                  You searched "{recommendation.trigger.query}" {recommendation.trigger.count} times recently
-                </div>
-                <div className="text-[11px] text-[#94A3B8] italic">Showing top resources →</div>
-              </div>
+          <div>
+            <div className="flex items-center gap-2 mb-3 text-[12px] text-blue-300">
+              <Search className="w-3.5 h-3.5" />
+              <span>Based on your search: "<strong>{recommendation.trigger.query}</strong>"</span>
             </div>
-
-            {/* Resources List */}
             {recommendation.resources?.length > 0 ? (
-              <div className="flex flex-col">
-                {recommendation.resources.map((res: any) => {
-                  const IconMeta = getIconConfig(res.resourceType, res.mimeType)
-                  const RIcon = IconMeta.icon
-                  return (
-                    <div
-                      key={res.id}
-                      onClick={() => router.push(`/dashboard/subjects/${res.subjectId}?highlight=${res.id}`)}
-                      className="group flex items-center gap-3 py-3 border-b border-[#F8FAFC] last:border-0 cursor-pointer hover:bg-[#F0F7FF] hover:px-2 rounded-lg transition-all duration-150"
-                    >
-                      <div className={`flex items-center justify-center w-10 h-10 rounded-full ${IconMeta.bg} shrink-0`}>
-                        <RIcon className={`w-4 h-4 ${IconMeta.text}`} />
-                      </div>
-                      <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                        <div className="text-[14px] font-semibold text-[#1E293B] truncate">
-                          {res.title}
-                        </div>
-                        <div className="flex items-center gap-1.5 text-[11px] text-[#94A3B8]">
-                          <span className="bg-[#F1F5F9] text-[#475569] font-bold px-1.5 py-[1px] rounded-[4px] text-[10px]">
-                            {res.subjectCode}
-                          </span>
-                          <span>•</span>
-                          <span>{res.resourceType.replace('_', ' ')}</span>
-                          <span>•</span>
-                          <span>↓ {res.downloadCount}</span>
-                        </div>
-                      </div>
-                      <div className="text-[#CBD5E1] group-hover:text-[#3B82F6] transition-colors shrink-0">
-                        <ArrowRight className="w-4 h-4" />
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            ) : (
-              <div className="py-8 text-center text-[13px] text-[#94A3B8]">
-                No matching {activeTab.replace('_', ' ')} found for this search.
-              </div>
-            )}
-
-            {/* Other Searches Switcher */}
-            {recommendation.other_triggers && recommendation.other_triggers.length > 0 && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#F8FAFC] pt-3">
-                <span className="text-[11px] text-[#64748B]">Also searched:</span>
-                {recommendation.other_triggers.map((t: any) => (
-                  <button 
-                    key={t.query} 
-                    onClick={() => setTargetQuery(t.query)}
-                    className="bg-white border border-[#E2E8F0] hover:border-[#CBD5E1] text-[#64748B] text-[11px] rounded-full px-2.5 py-1 transition-colors"
-                  >
-                    {t.query}
-                  </button>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                {recommendation.resources.slice(0, 4).map((res: any) => (
+                  <MaterialCard
+                    key={res.id}
+                    material={{
+                      id: res.id,
+                      title: res.title,
+                      subject: res.subjectCode,
+                      type: res.resourceType?.toLowerCase() as MaterialType,
+                      format: res.mimeType === 'youtube' ? 'YT' : (res.title?.split('.').pop()?.toUpperCase() || 'PDF'),
+                      size: '',
+                      semester: '',
+                      downloads: res.downloadCount || 0,
+                      isYoutube: res.mimeType === 'youtube',
+                      mimeType: res.mimeType || "",
+                      resourceUrl: res.resourceUrl || null,
+                      youtubeThumbnail: res.youtubeThumbnail || null,
+                    }}
+                    gradient={gradient}
+                    onNavigate={() => router.push(`/dashboard/subjects/${res.subjectId}?highlight=${res.id}`)}
+                  />
                 ))}
               </div>
-            )}
-
-            {/* See All Footer */}
-            {recommendation.subject && (
-              <div 
-                className="mt-4 text-center py-2 text-[13px] text-[#3B82F6] cursor-pointer hover:underline font-medium"
-                onClick={() => router.push(`/dashboard/subjects/${recommendation.subject.id}`)}
-              >
-                See more from {recommendation.subject.code} →
-              </div>
+            ) : (
+              <p className="text-center text-sm text-white/40 py-8">No matching resources found.</p>
             )}
           </div>
         )}
@@ -206,49 +225,20 @@ export function StudyMaterials({ initialMaterials = [] }: StudyMaterialsProps) {
         {/* Regular Mode */}
         {!isRecMode && !loading && (
           filtered.length > 0 ? (
-            <div className="flex flex-col gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
               {filtered.map((material) => (
-                <div
+                <MaterialCard
                   key={material.id}
-                  className="group flex items-center justify-between rounded-2xl border border-[#F8FAFC] p-3 transition-all hover:bg-[#F8FAFC]/50 hover:shadow-[0_2px_8px_rgba(0,0,0,0.04)] bg-white cursor-pointer"
-                  onClick={() => router.push(`/dashboard/study-materials/${material.id}`)}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F1F3F9]">
-                      <FileText className="h-5 w-5 text-[#6B7280]" strokeWidth={1.75} />
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="text-sm font-medium text-[#0F1117] truncate hover:text-[#4F8EF7] transition-colors">
-                        <span className="no-underline text-inherit">
-                          {material.title}
-                        </span>
-                      </h3>
-                      <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
-                        <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold border ${formatColors[material.format] || "bg-gray-50 text-gray-600 border-gray-100"}`}>
-                          {material.format}
-                        </span>
-                        <span className="text-[11px] text-[#94A3B8]">• {material.size}</span>
-                        <span className="text-[11px] text-[#94A3B8]">• {material.subject}</span>
-                        <span className="text-[11px] text-[#94A3B8] hidden sm:inline">• {material.downloads} downloads</span>
-                      </div>
-                    </div>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-9 w-9 shrink-0 rounded-xl text-[#94A3B8] hover:text-[#4F8EF7] hover:bg-[#4F8EF7]/5 opacity-60 group-hover:opacity-100 transition-all duration-150"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <Download className="h-4 w-4" />
-                    <span className="sr-only">Download {material.title}</span>
-                  </Button>
-                </div>
+                  material={material}
+                  gradient={gradient}
+                  onNavigate={() => router.push(`/dashboard/study-materials/${material.id}`)}
+                />
               ))}
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center py-5 max-h-[100px] animate-in fade-in">
-              <FileText className="h-5 w-5 text-[#CBD5E1]" strokeWidth={1.5} />
-              <p className="mt-1.5 text-[13px] text-[#94A3B8]">No {activeTab.replace("_", " ")} available yet</p>
+            <div className="flex flex-col items-center justify-center py-10">
+              <FileText className="h-6 w-6 text-white/20" strokeWidth={1.5} />
+              <p className="mt-2 text-sm text-white/30">No {activeTab.replace("_", " ")} available yet</p>
             </div>
           )
         )}
