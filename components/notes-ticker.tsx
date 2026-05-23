@@ -51,17 +51,17 @@ function TickerCard({ resource }: { resource: TickerResource }) {
       onMouseLeave={() => setHovered(false)}
     >
       <div
-        className="relative rounded-xl overflow-hidden bg-[#1a1a2e] border border-[rgba(255,255,255,0.06)] h-full flex flex-col"
+        className="relative rounded-xl overflow-hidden bg-card border border-border h-full flex flex-col"
         style={{
           transform: hovered ? "translateY(-4px)" : "none",
           boxShadow: hovered
-            ? "0 12px 40px rgba(0,0,0,0.5)"
-            : "0 2px 8px rgba(0,0,0,0.3)",
+            ? "0 12px 40px rgba(0,0,0,0.12)"
+            : "0 2px 8px rgba(0,0,0,0.06)",
           transition: "all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
         }}
       >
         {/* ── Thumbnail ── */}
-        <div className="relative aspect-[4/3] bg-[#0f0f1a] flex items-center justify-center overflow-hidden">
+        <div className="relative aspect-[4/3] bg-muted flex items-center justify-center overflow-hidden">
           {isYoutube && resource.youtubeThumbnail ? (
             <>
               <img
@@ -140,12 +140,12 @@ function TickerCard({ resource }: { resource: TickerResource }) {
         </div>
 
         {/* ── Title bar ── */}
-        <div className="px-3 py-2.5 bg-[#1a1a2e]">
-          <h4 className="text-[11px] font-semibold text-white/85 leading-snug line-clamp-1">
+        <div className="px-3 py-2.5 bg-card">
+          <h4 className="text-[11px] font-semibold text-foreground/85 leading-snug line-clamp-1">
             {title}
           </h4>
           {resource.subject && (
-            <span className="text-[9px] text-white/35 mt-0.5 block truncate">
+            <span className="text-[9px] text-muted-foreground mt-0.5 block truncate">
               {resource.subject.name}
             </span>
           )}
@@ -178,15 +178,15 @@ export function NotesTicker() {
   const items = [...resources, ...resources]
 
   return (
-    <section className="relative w-full overflow-hidden py-8 bg-[#0d0d1a]">
+    <section className="relative w-full overflow-hidden py-8 bg-background">
       {/* Fade edges */}
       <div
         className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 z-10"
-        style={{ background: "linear-gradient(to right, #0d0d1a, transparent)" }}
+        style={{ background: "linear-gradient(to right, var(--background), transparent)" }}
       />
       <div
         className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-28 z-10"
-        style={{ background: "linear-gradient(to left, #0d0d1a, transparent)" }}
+        style={{ background: "linear-gradient(to left, var(--background), transparent)" }}
       />
 
       {/* Ticker track */}
