@@ -10,6 +10,9 @@ const NotesTicker = dynamic(() => import("@/components/notes-ticker").then(m => 
 const Features = dynamic(() => import("@/components/features").then(m => ({ default: m.Features })), {
   loading: () => <div className="py-20" />,
 })
+const RevolvingToolsShowcase = dynamic(() => import("@/components/revolving-tools").then(m => ({ default: m.RevolvingToolsShowcase })), {
+  loading: () => <div className="py-20" />,
+})
 const HowItWorks = dynamic(() => import("@/components/how-it-works").then(m => ({ default: m.HowItWorks })), {
   loading: () => <div className="py-20" />,
 })
@@ -32,6 +35,7 @@ export default function Home() {
         <NotesTicker />
         <ProblemSection />
         <Features />
+        <RevolvingToolsShowcase />
         <HowItWorks />
         <Statistics />
         <CallToAction />
