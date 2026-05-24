@@ -1,9 +1,9 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
-import { BookOpen, FileQuestion, Sparkles, Zap, Trophy, BarChart2, Upload, Flame, Play } from "lucide-react"
+import { BookOpen, FileQuestion, Sparkles, Zap, Trophy, BarChart2, Upload, Flame } from "lucide-react"
 
-// Hex to RGB parser to build dynamic shadow colors matching the tool's theme
+// Hex to RGB helper for dynamic color dropshadows
 function hexToRgb(hex: string) {
   const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
   const fullHex = hex.replace(shorthandRegex, (_, r, g, b) => r + r + g + g + b + b);
@@ -112,8 +112,8 @@ function StatItem({ targetNumber, label, isLast }: { targetNumber: string; label
         if (entry.isIntersecting && !hasAnimated) {
           hasAnimated = true
           let start = 0
-          const duration = 1500 // ms
-          const stepTime = 30 // ms
+          const duration = 1500
+          const stepTime = 30
           const totalSteps = duration / stepTime
           const stepValue = numericPart / totalSteps
           
@@ -156,12 +156,13 @@ function StatItem({ targetNumber, label, isLast }: { targetNumber: string; label
 }
 
 export function RevolvingToolsShowcase() {
-  const [activeTooltip, setActiveTooltip] = useState<number | null>(null)
+  // Default to middle index (AI Study Assistant)
+  const [activeIndex, setActiveIndex] = useState(2)
 
   return (
     <section className="relative w-full py-20 bg-[#FAFBFF] border-y border-gray-100/50 overflow-hidden">
       {/* Decorative Radial Background */}
-      <div className="absolute inset-0 pointer-events-none z-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,rgba(79,142,247,0.04)_0%,transparent_70%)]" />
+      <div className="absolute inset-0 pointer-events-none z-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,rgba(79,142,247,0.03)_0%,transparent_70%)]" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         
@@ -178,61 +179,115 @@ export function RevolvingToolsShowcase() {
           </p>
         </div>
 
-        {/* Orbit container */}
-        <div className="orbit-container">
-          {/* Pulse Orbit CC Logo */}
-          <div className="orbit-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#4F8EF7] text-white text-[20px] font-bold tracking-tight shadow-[0_8px_24px_rgba(79,142,247,0.3)] animate-center-pulse">
-              CC
+        {/* Desktop Arched Showcase View */}
+        <div className="desktop-only">
+          <div className="arc-container">
+            {/* Center CC Logo */}
+            <div className="absolute top-[190px] left-1/2 -translate-x-1/2 z-10 pointer-events-none">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#4F8EF7] text-white text-[18px] font-bold tracking-tight shadow-[0_8px_24px_rgba(79,142,247,0.25)] animate-center-pulse">
+                CC
+              </div>
             </div>
-          </div>
 
-          {/* Decorative Dashed Orbit Ring */}
-          <div className="orbit-ring-decorative" />
+            {/* Decorative Dashed Arc Path */}
+            <div className="arc-ring-decorative" />
 
-          {/* Rotating Orbit Items Container */}
-          <div className="orbit-ring">
+            {/* Arched Showcase Items */}
             {tools.map((tool, i) => {
               const IconComponent = tool.icon
               const accentRgb = hexToRgb(tool.color)
+              // Angles distributed from -60deg to +60deg
+              const angle = -60 + (i * 120) / 7
+              const isActive = activeIndex === i
+
               return (
                 <div
                   key={i}
-                  className={`orbit-item ${activeTooltip === i ? "active-tooltip" : ""}`}
+                  className={`arc-item ${isActive ? "active" : ""}`}
                   style={{ 
-                    "--i": i,
+                    "--angle": `${angle}deg`,
                     "--accent": tool.color,
-                    "--accent-light": tool.bg,
-                    "--accent-shadow": `rgba(${accentRgb}, 0.2)`
+                    "--accent-shadow": `rgba(${accentRgb}, 0.15)`
                   } as React.CSSProperties}
-                  onClick={() => setActiveTooltip(activeTooltip === i ? null : i)}
-                  onMouseEnter={() => setActiveTooltip(i)}
-                  onMouseLeave={() => setActiveTooltip(null)}
+                  onMouseEnter={() => setActiveIndex(i)}
                 >
-                  <div className="orbit-card">
+                  <div className="arc-card">
                     <div 
-                      className="w-11 h-11 rounded-full flex items-center justify-center transition-colors"
+                      className="w-12 h-12 rounded-full flex items-center justify-center transition-colors"
                       style={{ backgroundColor: tool.bg, color: tool.color }}
                     >
-                      <IconComponent className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-bold text-[#64748B] text-center">
-                      {tool.label}
-                    </span>
-
-                    {/* Tooltip Content */}
-                    <div className="tooltip">
-                      <div className="font-bold text-white text-[12px] text-left leading-snug">
-                        {tool.tooltipName}
-                      </div>
-                      <div className="text-[10px] text-white/60 text-left mt-0.5 leading-snug">
-                        {tool.tooltipDesc}
-                      </div>
+                      <IconComponent className="w-6 h-6" />
                     </div>
                   </div>
                 </div>
               )
             })}
+
+            {/* Center Dynamic Text Display */}
+            <div className="absolute top-[275px] left-1/2 -translate-x-1/2 text-center w-[360px] h-[60px] z-10 select-none">
+              {tools.map((tool, idx) => (
+                <div
+                  key={idx}
+                  className={`transition-all duration-300 absolute inset-x-0 top-0 flex flex-col items-center ${
+                    activeIndex === idx 
+                      ? "opacity-100 translate-y-0 pointer-events-auto" 
+                      : "opacity-0 translate-y-2 pointer-events-none"
+                  }`}
+                >
+                  <div className="text-[18px] font-bold text-gray-900 tracking-tight">
+                    {tool.tooltipName}
+                  </div>
+                  <div className="text-[13px] text-gray-500 font-medium mt-1">
+                    {tool.tooltipDesc}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+          </div>
+        </div>
+
+        {/* Mobile static 2x4 grid view */}
+        <div className="mobile-only">
+          <div className="grid grid-cols-2 gap-4 max-w-[320px] mx-auto py-4">
+            {tools.map((tool, idx) => {
+              const IconComponent = tool.icon
+              const isSelected = activeIndex === idx
+              const accentRgb = hexToRgb(tool.color)
+              return (
+                <div
+                  key={idx}
+                  className={`flex flex-col items-center p-3.5 bg-white border rounded-2xl cursor-pointer transition-all ${
+                    isSelected 
+                      ? "border-2 shadow-sm" 
+                      : "border-[#F1F5F9] shadow-none"
+                  }`}
+                  style={{ 
+                    borderColor: isSelected ? tool.color : "#F1F5F9",
+                    boxShadow: isSelected ? `0 8px 24px rgba(${accentRgb}, 0.1)` : "none"
+                  }}
+                  onClick={() => setActiveIndex(idx)}
+                >
+                  <div 
+                    className="w-11 h-11 rounded-full flex items-center justify-center mb-2"
+                    style={{ backgroundColor: tool.bg, color: tool.color }}
+                  >
+                    <IconComponent className="w-5 h-5" />
+                  </div>
+                  <span className="text-[11px] font-bold text-gray-700">{tool.label}</span>
+                </div>
+              )
+            })}
+          </div>
+
+          {/* Mobile tool selection description */}
+          <div className="mobile-detail-box mt-6 text-center min-h-[50px] px-6 select-none">
+            <div className="text-[15px] font-bold text-gray-900">
+              {tools[activeIndex].tooltipName}
+            </div>
+            <div className="text-[12px] text-gray-500 mt-1">
+              {tools[activeIndex].tooltipDesc}
+            </div>
           </div>
         </div>
 
@@ -241,7 +296,7 @@ export function RevolvingToolsShowcase() {
           {pills.map((pill, i) => (
             <div
               key={i}
-              className="bg-white border border-[#E2E8F0] rounded-full px-3.5 py-1.5 text-[12px] color-[#64748B] inline-flex items-center gap-1.5 shadow-[0_2px_4px_rgba(0,0,0,0.02)]"
+              className="bg-white border border-[#E2E8F0] rounded-full px-3.5 py-1.5 text-[12px] inline-flex items-center gap-1.5 shadow-[0_2px_4px_rgba(0,0,0,0.01)]"
             >
               <span className="text-[#22C55E] text-[12px] font-black">✓</span>
               <span className="text-[#64748B] font-semibold">{pill}</span>
@@ -251,7 +306,7 @@ export function RevolvingToolsShowcase() {
 
         {/* Stats Section */}
         <div className="stats-wrapper mt-24">
-          <div className="stats-container bg-white border border-[#F1F5F9] rounded-2xl py-8 px-6 md:px-12 max-w-[900px] mx-auto shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
+          <div className="stats-container bg-white border border-[#F1F5F9] rounded-2xl py-8 px-6 md:px-12 max-w-[900px] mx-auto shadow-[0_4px_20px_rgba(0,0,0,0.01)]">
             {stats.map((stat, i) => (
               <StatItem
                 key={i}
@@ -265,174 +320,88 @@ export function RevolvingToolsShowcase() {
 
       </div>
 
-      {/* Scoped CSS Styles for Showcase Animations & Mobile Layouts */}
+      {/* Scoped CSS Styles for Showcase Animations */}
       <style>{`
-        .orbit-container {
+        .arc-container {
           position: relative;
-          width: 600px;
-          height: 600px;
+          width: 100%;
+          max-width: 900px;
+          height: 400px;
           margin: 0 auto;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          overflow: visible;
         }
 
-        .orbit-center {
+        .arc-ring-decorative {
           position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          width: 80px;
-          height: 80px;
-          background: white;
-          border-radius: 20px;
-          border: 1px solid #E2E8F0;
-          box-shadow: 0 8px 32px rgba(79, 142, 247, 0.15);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          z-index: 10;
-        }
-
-        .orbit-ring-decorative {
-          position: absolute;
-          top: 50%;
+          top: 360px;
           left: 50%;
           width: 480px;
           height: 480px;
-          transform: translate(-50%, -50%);
-          border: 1px dashed rgba(79, 142, 247, 0.15);
+          margin-left: -240px;
+          margin-top: -240px;
+          border: 1px dashed rgba(79, 142, 247, 0.12);
           border-radius: 50%;
           pointer-events: none;
           z-index: 1;
         }
 
-        .orbit-ring {
+        .arc-item {
           position: absolute;
-          width: 100%;
-          height: 100%;
-          top: 0;
-          left: 0;
-          animation: orbitRotate 20s linear infinite;
-          z-index: 2;
-        }
-
-        @keyframes orbitRotate {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-
-        .orbit-item {
-          position: absolute;
+          left: 50%;
+          top: 360px; /* Center of rotation */
           width: 90px;
           height: 90px;
-          top: 50%;
-          left: 50%;
-          margin: -45px 0 0 -45px;
-          animation: counterRotate 20s linear infinite;
+          margin-left: -45px;
+          margin-top: -45px;
+          transform-origin: center 240px; /* Center of rotation is 240px below the card */
+          transform: rotate(var(--angle)) translateY(-240px);
+          transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), z-index 0.3s;
           z-index: 5;
         }
 
-        @keyframes counterRotate {
-          from {
-            transform: 
-              rotate(calc(var(--i) * 45deg))
-              translateX(240px)
-              rotate(calc(var(--i) * -45deg))
-              rotate(0deg);
-          }
-          to {
-            transform: 
-              rotate(calc(var(--i) * 45deg))
-              translateX(240px)
-              rotate(calc(var(--i) * -45deg))
-              rotate(-360deg);
-          }
+        /* Default tilted state on curve, hovered card slides up slightly and rotates upright */
+        .arc-item:hover,
+        .arc-item.active {
+          transform: rotate(var(--angle)) translateY(-265px) rotate(calc(var(--angle) * -1)) scale(1.18);
+          z-index: 50;
         }
 
-        /* Orbit Hover Pause State */
-        .orbit-container:hover .orbit-ring,
-        .orbit-container:hover .orbit-item {
-          animation-play-state: paused !important;
-        }
-
-        /* Tooltip Card Layout */
-        .orbit-card {
+        .arc-card {
           width: 90px;
           height: 90px;
           background: white;
           border: 1px solid #F1F5F9;
-          border-radius: 20px;
-          box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+          border-radius: 24px;
+          box-shadow: 0 4px 16px rgba(0,0,0,0.04);
           display: flex;
-          flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: 6px;
           cursor: pointer;
-          transition: all 200ms ease;
+          transition: all 300ms ease;
           position: relative;
         }
 
-        .orbit-card:hover {
-          transform: scale(1.15);
+        .arc-item:hover .arc-card,
+        .arc-item.active .arc-card {
           border-color: var(--accent);
-          box-shadow: 0 8px 32px var(--accent-shadow);
+          box-shadow: 0 12px 32px var(--accent-shadow);
           background: white;
-          z-index: 100;
         }
 
-        /* Tooltip Styling */
-        .orbit-item .tooltip {
-          position: absolute;
-          top: calc(100% + 8px);
-          left: 50%;
-          transform: translate(-50%, -4px);
-          background: #1E293B;
-          color: white;
-          border-radius: 8px;
-          padding: 8px 12px;
-          white-space: nowrap;
-          opacity: 0;
-          visibility: hidden;
-          pointer-events: none;
-          transition: all 150ms ease;
-          z-index: 110;
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-        }
-
-        .orbit-item .tooltip::before {
-          content: '';
-          position: absolute;
-          bottom: 100%;
-          left: 50%;
-          transform: translateX(-50%);
-          border-width: 6px;
-          border-style: solid;
-          border-color: transparent transparent #1E293B transparent;
-        }
-
-        .orbit-item:hover .tooltip,
-        .orbit-item.active-tooltip .tooltip {
-          opacity: 1;
-          visibility: visible;
-          transform: translate(-50%, 0);
-        }
-
-        /* Logo Pulse Effect */
+        /* Logo Pulse animation keys */
         @keyframes centerPulse {
           0%, 100% { 
-            box-shadow: 0 0 0 0 rgba(79,142,247,0.3);
+            box-shadow: 0 0 0 0 rgba(79,142,247,0.25);
           }
           50% { 
-            box-shadow: 0 0 0 12px rgba(79,142,247,0);
+            box-shadow: 0 0 0 10px rgba(79,142,247,0);
           }
         }
         .animate-center-pulse {
           animation: centerPulse 3s ease infinite;
         }
 
-        /* Desktop Stats Grid */
+        /* Stats Grid & Dividers */
         .stats-container {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
@@ -444,83 +413,21 @@ export function RevolvingToolsShowcase() {
           }
         }
 
-        /* Accessibility: respect prefers-reduced-motion */
-        @media (prefers-reduced-motion: reduce) {
-          .orbit-ring,
-          .orbit-item {
-            animation: none !important;
-          }
-          .orbit-item {
-            transform: 
-              rotate(calc(var(--i) * 45deg))
-              translateX(240px)
-              rotate(calc(var(--i) * -45deg)) !important;
-          }
+        /* Desktop vs Mobile Toggle */
+        .desktop-only {
+          display: block;
+        }
+        .mobile-only {
+          display: none;
         }
 
-        /* Mobile Layout Styling */
+        /* Mobile Layout Adjustments */
         @media (max-width: 767px) {
-          .orbit-container {
-            width: 100%;
-            height: auto;
-            min-height: auto;
-            margin: 0;
-            padding: 20px 0;
-          }
-
-          .orbit-center,
-          .orbit-ring-decorative {
+          .desktop-only {
             display: none !important;
           }
-
-          .orbit-ring {
-            position: relative;
-            width: 100%;
-            height: auto;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            max-width: 320px;
-            margin: 0 auto;
-            animation: none !important;
-            transform: none !important;
-          }
-
-          .orbit-item {
-            position: relative !important;
-            width: auto !important;
-            height: auto !important;
-            top: auto !important;
-            left: auto !important;
-            margin: 0 !important;
-            transform: none !important;
-            animation: none !important;
-          }
-
-          .orbit-card {
-            width: 100% !important;
-            height: 80px !important;
-            border-radius: 16px !important;
-          }
-
-          .orbit-card:hover {
-            transform: scale(1.05) !important;
-          }
-
-          /* Show mobile tooltips above the cards */
-          .orbit-item .tooltip {
-            top: auto !important;
-            bottom: calc(100% + 8px) !important;
-            transform: translate(-50%, 4px) !important;
-          }
-          .orbit-item:hover .tooltip,
-          .orbit-item.active-tooltip .tooltip {
-            transform: translate(-50%, 0) !important;
-          }
-          .orbit-item .tooltip::before {
-            bottom: auto !important;
-            top: 100% !important;
-            border-color: #1E293B transparent transparent transparent !important;
+          .mobile-only {
+            display: block !important;
           }
 
           /* Mobile Stats 2x2 grid */
