@@ -92,8 +92,8 @@ const pills = [
 const stats = [
   { targetNumber: "847+", label: "Students" },
   { targetNumber: "1,200+", label: "Resources Shared" },
-  { targetNumber: "8", label: "Semesters Covered" },
-  { targetNumber: "100%", label: "Free to Use" },
+  { targetNumber: "50+", label: "Mentors" },
+  { targetNumber: "100%", label: "Easy to Use" },
 ]
 
 function StatItem({ targetNumber, label, isLast }: { targetNumber: string; label: string; isLast: boolean }) {
