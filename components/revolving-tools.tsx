@@ -108,7 +108,7 @@ const tools = [
             <stop offset="100%" stopColor="#CA8A04" />
           </linearGradient>
         </defs>
-        <path d="M8 8h16v8c0 4-3 7-7 7h-2c-4 0-7-3-7-7V8z" fill="url(#tool-goldGrad)" />
+        <path d="M8 8h16v8c0 4-3 7-7 7h-2c-4 0-7-3-7-7V8z" fill="url(#goldGrad)" />
         <path d="M6 10h2v4H6c-1.1 0-2-.9-2-2s.9-2 2-2zm20 0h2c1.1 0 2 .9 2 2s-.9 2-2 2h-2v-4z" fill="#EAB308" />
         <path d="M12 23h8v2h-8zm3 2h2v4h-2z" fill="#CA8A04" />
         <path d="M10 29h12v1H10z" fill="#475569" />
@@ -251,34 +251,6 @@ function StatItem({ targetNumber, label, isLast }: { targetNumber: string; label
 
 export function RevolvingToolsShowcase() {
   const [activeIndex, setActiveIndex] = useState(2)
-  const containerRef = useRef<HTMLDivElement>(null)
-  const isHovered = useRef(false)
-
-  // Hardware-accelerated auto-revolving animations running at GPU framerates via direct DOM variables
-  useEffect(() => {
-    let rotationVal = 0
-    let animationFrameId: number
-    let lastTime = performance.now()
-
-    const animate = (time: number) => {
-      const delta = time - lastTime
-      lastTime = time
-
-      if (!isHovered.current) {
-        // Revolves counter-clockwise (Right-To-Left along the top arc)
-        // 360 degrees in 30 seconds = 0.012 degrees per millisecond
-        rotationVal = (rotationVal - delta * 0.012) % 360
-        if (containerRef.current) {
-          containerRef.current.style.setProperty("--rotation", `${rotationVal}deg`)
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(animate)
-    }
-
-    animationFrameId = requestAnimationFrame(animate)
-    return () => cancelAnimationFrame(animationFrameId)
-  }, [])
 
   return (
     <section className="relative w-full py-20 bg-[#FAFBFF] border-y border-gray-100/50 overflow-hidden">
@@ -300,9 +272,9 @@ export function RevolvingToolsShowcase() {
           </p>
         </div>
 
-        {/* Desktop Arched Auto-Revolving View */}
+        {/* Desktop Arched Static View */}
         <div className="desktop-only">
-          <div ref={containerRef} className="arc-container">
+          <div className="arc-container">
             {/* Center CC Logo */}
             <div className="absolute top-[190px] left-1/2 -translate-x-1/2 z-10 pointer-events-none">
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#4F8EF7] text-white text-[18px] font-bold tracking-tight shadow-[0_8px_24px_rgba(79,142,247,0.25)] animate-center-pulse">
@@ -316,7 +288,7 @@ export function RevolvingToolsShowcase() {
             {/* Arched Showcase Items */}
             {tools.map((tool, i) => {
               const accentRgb = hexToRgb(tool.color)
-              // Each card has an index-based spacing offset of 45 degrees
+              const angle = -60 + (i * 120) / 7
               const isActive = activeIndex === i
 
               return (
@@ -324,17 +296,11 @@ export function RevolvingToolsShowcase() {
                   key={i}
                   className={`arc-item ${isActive ? "active" : ""}`}
                   style={{ 
-                    "--i": i,
+                    "--angle": `${angle}deg`,
                     "--accent": tool.color,
                     "--accent-shadow": `rgba(${accentRgb}, 0.15)`
                   } as React.CSSProperties}
-                  onMouseEnter={() => {
-                    isHovered.current = true
-                    setActiveIndex(i)
-                  }}
-                  onMouseLeave={() => {
-                    isHovered.current = false
-                  }}
+                  onMouseEnter={() => setActiveIndex(i)}
                 >
                   <div className="arc-card">
                     <div 
@@ -478,17 +444,15 @@ export function RevolvingToolsShowcase() {
           margin-left: -45px;
           margin-top: -45px;
           transform-origin: center 240px; /* Center of rotation is 240px below the card */
-          /* Default tilted angle changes as the parent rotation variable revolves */
-          --card-angle: calc(var(--rotation, 0deg) + var(--i) * 45deg);
-          transform: rotate(var(--card-angle)) translateY(-240px);
-          transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), z-index 0.3s;
+          transform: rotate(var(--angle)) translateY(-240px);
+          transition: border-color 0.3s, box-shadow 0.3s, z-index 0.3s;
           z-index: 5;
         }
 
-        /* Hovered card slides out radially and rotates back to upright (rotate(-card-angle)) */
+        /* Default tilted state on curve remains fully locked. Hovered card only highlights and scales slightly */
         .arc-item:hover,
         .arc-item.active {
-          transform: rotate(var(--card-angle)) translateY(-265px) rotate(calc(var(--card-angle) * -1)) scale(1.18);
+          transform: rotate(var(--angle)) translateY(-240px) scale(1.05);
           z-index: 50;
         }
 
