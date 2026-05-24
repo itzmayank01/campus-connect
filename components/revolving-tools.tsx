@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect, useRef } from "react"
 
 // Hex to RGB helper for dynamic color dropshadows
 function hexToRgb(hex: string) {
@@ -20,7 +20,7 @@ const tools = [
     color: "#4F8EF7",
     bg: "#EFF6FF",
     icon: (
-      <svg viewBox="0 0 32 32" className="w-8 h-8">
+      <svg viewBox="0 0 32 32" className="w-9 h-9">
         <defs>
           <linearGradient id="tool-bookGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#60A5FA" />
@@ -40,7 +40,7 @@ const tools = [
     color: "#F97316",
     bg: "#FFF7ED",
     icon: (
-      <svg viewBox="0 0 32 32" className="w-8 h-8">
+      <svg viewBox="0 0 32 32" className="w-9 h-9">
         <defs>
           <linearGradient id="tool-paperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FDBA74" />
@@ -62,7 +62,7 @@ const tools = [
     color: "#8B5CF6",
     bg: "#F5F3FF",
     icon: (
-      <svg viewBox="0 0 32 32" className="w-8 h-8">
+      <svg viewBox="0 0 32 32" className="w-9 h-9">
         <defs>
           <linearGradient id="tool-aiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#C084FC" />
@@ -82,7 +82,7 @@ const tools = [
     color: "#F59E0B",
     bg: "#FFFBEB",
     icon: (
-      <svg viewBox="0 0 32 32" className="w-8 h-8">
+      <svg viewBox="0 0 32 32" className="w-9 h-9">
         <defs>
           <linearGradient id="tool-zapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FDE047" />
@@ -100,7 +100,7 @@ const tools = [
     color: "#EF4444",
     bg: "#FEF2F2",
     icon: (
-      <svg viewBox="0 0 32 32" className="w-8 h-8">
+      <svg viewBox="0 0 32 32" className="w-9 h-9">
         <defs>
           <linearGradient id="tool-goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FDE047" />
@@ -122,7 +122,7 @@ const tools = [
     color: "#22C55E",
     bg: "#F0FDF4",
     icon: (
-      <svg viewBox="0 0 32 32" className="w-8 h-8">
+      <svg viewBox="0 0 32 32" className="w-9 h-9">
         <defs>
           <linearGradient id="tool-chartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#4ADE80" />
@@ -142,7 +142,7 @@ const tools = [
     color: "#06B6D4",
     bg: "#ECFEFF",
     icon: (
-      <svg viewBox="0 0 32 32" className="w-8 h-8">
+      <svg viewBox="0 0 32 32" className="w-9 h-9">
         <defs>
           <linearGradient id="tool-uploadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#22D3EE" />
@@ -161,7 +161,7 @@ const tools = [
     color: "#F97316",
     bg: "#FFF7ED",
     icon: (
-      <svg viewBox="0 0 32 32" className="w-8 h-8">
+      <svg viewBox="0 0 32 32" className="w-9 h-9">
         <defs>
           <linearGradient id="tool-flameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#F97316" />
@@ -185,7 +185,65 @@ const pills = [
 
 
 export function RevolvingToolsShowcase() {
-  const [activeIndex, setActiveIndex] = useState(2)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const wheelRef = useRef<HTMLDivElement>(null)
+  const angleRef = useRef(0)
+  const isPausedRef = useRef(false)
+
+  useEffect(() => {
+    let animationFrameId: number
+
+    const animate = () => {
+      if (!isPausedRef.current) {
+        // Slowly decrease angle to move from right to left (counter-clockwise)
+        angleRef.current = (angleRef.current - 0.15) % 360
+        if (wheelRef.current) {
+          const items = wheelRef.current.querySelectorAll('.arc-item')
+          
+          let minDiff = Infinity
+          let closestIdx = 0
+
+          items.forEach((item, idx) => {
+            const htmlItem = item as HTMLElement
+            // Space the 8 cards dynamically over 160 degrees (from -80 to +80)
+            const baseAngle = -80 + (idx * 160) / 7
+            const currentAngle = baseAngle + angleRef.current
+            
+            // Wrap the angle within the [-80, 80] degree arc limits
+            let diff = (currentAngle + 80) % 160
+            if (diff < 0) diff += 160
+            const normalAngle = diff - 80
+
+            // Apply circular transformation using a 260px radius
+            htmlItem.style.transform = `rotate(${normalAngle}deg) translateY(-260px)`
+
+            // Smooth fade-in/out opacity filter at the edges
+            let opacity = 1
+            const absAngle = Math.abs(normalAngle)
+            if (absAngle > 80) {
+              opacity = 0
+            } else if (absAngle > 68) {
+              opacity = 1 - (absAngle - 68) / 12
+            }
+            htmlItem.style.opacity = opacity.toFixed(3)
+            htmlItem.style.pointerEvents = opacity < 0.1 ? 'none' : 'auto'
+
+            // Track which card is closest to the absolute top (0 degrees)
+            if (Math.abs(normalAngle) < Math.abs(minDiff)) {
+              minDiff = normalAngle
+              closestIdx = idx
+            }
+          })
+
+          setActiveIndex(closestIdx)
+        }
+      }
+      animationFrameId = requestAnimationFrame(animate)
+    }
+
+    animationFrameId = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(animationFrameId)
+  }, [])
 
   return (
     <section className="relative w-full py-20 bg-[#FAFBFF] border-y border-gray-100/50 overflow-hidden">
@@ -211,8 +269,8 @@ export function RevolvingToolsShowcase() {
         <div className="desktop-only">
           <div className="arc-container">
             {/* Center CC Logo */}
-            <div className="absolute top-[190px] left-1/2 -translate-x-1/2 z-10 pointer-events-none">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#4F8EF7] text-white text-[18px] font-bold tracking-tight shadow-[0_8px_24px_rgba(79,142,247,0.25)] animate-center-pulse">
+            <div className="center-logo">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#4F8EF7] text-white text-[20px] font-bold tracking-tight shadow-[0_8px_24px_rgba(79,142,247,0.25)] animate-center-pulse">
                 CC
               </div>
             </div>
@@ -221,36 +279,42 @@ export function RevolvingToolsShowcase() {
             <div className="arc-ring-decorative" />
 
             {/* Arched Showcase Items */}
-            {tools.map((tool, i) => {
-              const accentRgb = hexToRgb(tool.color)
-              const angle = -60 + (i * 120) / 7
-              const isActive = activeIndex === i
+            <div className="arc-wheel" ref={wheelRef}>
+              {tools.map((tool, i) => {
+                const accentRgb = hexToRgb(tool.color)
+                const isActive = activeIndex === i
 
-              return (
-                <div
-                  key={i}
-                  className={`arc-item ${isActive ? "active" : ""}`}
-                  style={{ 
-                    "--angle": `${angle}deg`,
-                    "--accent": tool.color,
-                    "--accent-shadow": `rgba(${accentRgb}, 0.15)`
-                  } as React.CSSProperties}
-                  onMouseEnter={() => setActiveIndex(i)}
-                >
-                  <div className="arc-card">
-                    <div 
-                      className="w-12 h-12 rounded-full flex items-center justify-center transition-colors"
-                      style={{ backgroundColor: tool.bg, color: tool.color }}
-                    >
-                      {tool.icon}
+                return (
+                  <div
+                    key={i}
+                    className={`arc-item ${isActive ? "active" : ""}`}
+                    style={{ 
+                      "--accent": tool.color,
+                      "--accent-shadow": `rgba(${accentRgb}, 0.15)`
+                    } as React.CSSProperties}
+                    onMouseEnter={() => {
+                      isPausedRef.current = true
+                      setActiveIndex(i)
+                    }}
+                    onMouseLeave={() => {
+                      isPausedRef.current = false
+                    }}
+                  >
+                    <div className="arc-card">
+                      <div 
+                        className="w-14 h-14 rounded-full flex items-center justify-center transition-colors"
+                        style={{ backgroundColor: tool.bg, color: tool.color }}
+                      >
+                        {tool.icon}
+                      </div>
                     </div>
                   </div>
-                </div>
-              )
-            })}
+                )
+              })}
+            </div>
 
             {/* Center Dynamic Text Display */}
-            <div className="absolute top-[275px] left-1/2 -translate-x-1/2 text-center w-[360px] h-[60px] z-10 select-none">
+            <div className="center-text-display">
               {tools.map((tool, idx) => (
                 <div
                   key={idx}
@@ -260,10 +324,10 @@ export function RevolvingToolsShowcase() {
                       : "opacity-0 translate-y-2 pointer-events-none"
                   }`}
                 >
-                  <div className="text-[18px] font-bold text-gray-900 tracking-tight">
+                  <div className="text-[20px] font-bold text-gray-900 tracking-tight">
                     {tool.tooltipName}
                   </div>
-                  <div className="text-[13px] text-gray-500 font-medium mt-1">
+                  <div className="text-[14px] text-gray-500 font-medium mt-1">
                     {tool.tooltipDesc}
                   </div>
                 </div>
@@ -339,59 +403,61 @@ export function RevolvingToolsShowcase() {
           position: relative;
           width: 100%;
           max-width: 900px;
-          height: 400px;
+          height: 380px;
           margin: 0 auto;
-          overflow: visible;
+          overflow: hidden;
         }
 
         .arc-ring-decorative {
           position: absolute;
-          top: 360px;
+          top: 240px;
           left: 50%;
-          width: 480px;
-          height: 480px;
-          margin-left: -240px;
-          margin-top: -240px;
+          width: 520px;
+          height: 520px;
+          margin-left: -260px;
+          margin-top: -260px;
           border: 1px dashed rgba(79, 142, 247, 0.12);
           border-radius: 50%;
           pointer-events: none;
           z-index: 1;
         }
 
+        .arc-wheel {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+        }
+
         .arc-item {
           position: absolute;
           left: 50%;
-          top: 360px; /* Center of rotation */
-          width: 90px;
-          height: 90px;
-          margin-left: -45px;
-          margin-top: -45px;
-          transform-origin: center 240px; /* Center of rotation is 240px below the card */
-          transform: rotate(var(--angle)) translateY(-240px);
-          transition: border-color 0.3s, box-shadow 0.3s, z-index 0.3s;
+          top: 240px; /* Center of rotation */
+          width: 110px;
+          height: 110px;
+          margin-left: -55px;
+          margin-top: -55px;
+          transform-origin: center center;
           z-index: 5;
-        }
-
-        /* Default tilted state on curve remains fully locked. Hovered card only highlights and scales slightly */
-        .arc-item:hover,
-        .arc-item.active {
-          transform: rotate(var(--angle)) translateY(-240px) scale(1.05);
-          z-index: 50;
+          opacity: 0;
+          pointer-events: none;
         }
 
         .arc-card {
-          width: 90px;
-          height: 90px;
+          width: 110px;
+          height: 110px;
           background: white;
           border: 1px solid #F1F5F9;
-          border-radius: 24px;
+          border-radius: 28px;
           box-shadow: 0 4px 16px rgba(0,0,0,0.04);
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          transition: all 300ms ease;
-          position: relative;
+          transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, box-shadow 0.3s;
+          pointer-events: auto;
         }
 
         .arc-item:hover .arc-card,
@@ -399,6 +465,29 @@ export function RevolvingToolsShowcase() {
           border-color: var(--accent);
           box-shadow: 0 12px 32px var(--accent-shadow);
           background: white;
+          transform: scale(1.12);
+        }
+
+        .center-logo {
+          position: absolute;
+          left: 50%;
+          top: 240px;
+          transform: translate(-50%, -50%);
+          z-index: 10;
+          pointer-events: none;
+        }
+
+        .center-text-display {
+          position: absolute;
+          top: 295px;
+          left: 50%;
+          transform: translateX(-50%);
+          text-align: center;
+          width: 380px;
+          height: 70px;
+          z-index: 10;
+          pointer-events: none;
+          user-select: none;
         }
 
         /* Logo Pulse animation keys */
@@ -413,8 +502,6 @@ export function RevolvingToolsShowcase() {
         .animate-center-pulse {
           animation: centerPulse 3s ease infinite;
         }
-
-
 
         /* Desktop vs Mobile Toggle */
         .desktop-only {
@@ -432,8 +519,6 @@ export function RevolvingToolsShowcase() {
           .mobile-only {
             display: block !important;
           }
-
-
         }
       `}</style>
     </section>
