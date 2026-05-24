@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState } from "react"
 
 // Hex to RGB helper for dynamic color dropshadows
 function hexToRgb(hex: string) {
@@ -183,71 +183,6 @@ const pills = [
   "Verified by faculty",
 ]
 
-const stats = [
-  { targetNumber: "847+", label: "Students" },
-  { targetNumber: "1,200+", label: "Resources Shared" },
-  { targetNumber: "50+", label: "Mentors" },
-  { targetNumber: "100%", label: "Easy to Use" },
-]
-
-function StatItem({ targetNumber, label, isLast }: { targetNumber: string; label: string; isLast: boolean }) {
-  const [displayVal, setDisplayVal] = useState("0")
-  const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const numericPart = parseInt(targetNumber.replace(/[^0-9]/g, ""), 10)
-    const hasComma = targetNumber.includes(",")
-    const suffix = targetNumber.replace(/[0-9,]/g, "")
-    let hasAnimated = false
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries
-        if (entry.isIntersecting && !hasAnimated) {
-          hasAnimated = true
-          let start = 0
-          const duration = 1500
-          const stepTime = 30
-          const totalSteps = duration / stepTime
-          const stepValue = numericPart / totalSteps
-          
-          const timer = setInterval(() => {
-            start += stepValue
-            if (start >= numericPart) {
-              setDisplayVal(targetNumber)
-              clearInterval(timer)
-            } else {
-              const formattedVal = hasComma 
-                ? Math.floor(start).toLocaleString("en-US")
-                : Math.floor(start).toString();
-              setDisplayVal(formattedVal + suffix)
-            }
-          }, stepTime)
-        }
-      },
-      { threshold: 0.1 }
-    )
-
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-
-    return () => {
-      observer.disconnect()
-    }
-  }, [targetNumber])
-
-  return (
-    <div ref={ref} className="stat-item text-center">
-      <div className="text-[36px] md:text-[40px] font-bold text-[#1E293B] tabular-nums leading-none mb-1">
-        {displayVal}
-      </div>
-      <div className="text-[13px] md:text-[14px] text-[#64748B] font-medium">
-        {label}
-      </div>
-    </div>
-  )
-}
 
 export function RevolvingToolsShowcase() {
   const [activeIndex, setActiveIndex] = useState(2)
@@ -394,19 +329,7 @@ export function RevolvingToolsShowcase() {
           ))}
         </div>
 
-        {/* Stats Section */}
-        <div className="stats-wrapper mt-24">
-          <div className="stats-container bg-white border border-[#F1F5F9] rounded-2xl py-8 px-6 md:px-12 max-w-[900px] mx-auto shadow-[0_4px_20px_rgba(0,0,0,0.01)]">
-            {stats.map((stat, i) => (
-              <StatItem
-                key={i}
-                targetNumber={stat.targetNumber}
-                label={stat.label}
-                isLast={i === stats.length - 1}
-              />
-            ))}
-          </div>
-        </div>
+
 
       </div>
 
@@ -491,17 +414,7 @@ export function RevolvingToolsShowcase() {
           animation: centerPulse 3s ease infinite;
         }
 
-        /* Stats Grid & Dividers */
-        .stats-container {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 24px;
-        }
-        @media (min-width: 768px) {
-          .stat-item:not(:last-child) {
-            border-right: 1px solid #F1F5F9;
-          }
-        }
+
 
         /* Desktop vs Mobile Toggle */
         .desktop-only {
@@ -520,24 +433,7 @@ export function RevolvingToolsShowcase() {
             display: block !important;
           }
 
-          /* Mobile Stats 2x2 grid */
-          .stats-container {
-            grid-template-columns: repeat(2, 1fr) !important;
-            padding: 24px !important;
-            gap: 20px !important;
-          }
-          .stat-item:nth-child(odd) {
-            border-right: 1px solid #F1F5F9;
-          }
-          .stat-item:nth-child(1),
-          .stat-item:nth-child(2) {
-            border-bottom: 1px solid #F1F5F9;
-            padding-bottom: 16px;
-          }
-          .stat-item:nth-child(3),
-          .stat-item:nth-child(4) {
-            padding-top: 8px;
-          }
+
         }
       `}</style>
     </section>
