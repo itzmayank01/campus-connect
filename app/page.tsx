@@ -19,6 +19,9 @@ const HowItWorks = dynamic(() => import("@/components/how-it-works").then(m => (
 const Statistics = dynamic(() => import("@/components/statistics").then(m => ({ default: m.Statistics })), {
   loading: () => <div className="py-20" />,
 })
+const Testimonials = dynamic(() => import("@/components/testimonials").then(m => ({ default: m.Testimonials })), {
+  loading: () => <div className="py-20" />,
+})
 const CallToAction = dynamic(() => import("@/components/call-to-action").then(m => ({ default: m.CallToAction })), {
   loading: () => <div className="py-20" />,
 })
@@ -38,6 +41,7 @@ export default function Home() {
         <RevolvingToolsShowcase />
         <HowItWorks />
         <Statistics />
+        <Testimonials />
         <CallToAction />
       </main>
       <Footer />
