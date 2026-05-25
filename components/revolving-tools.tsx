@@ -403,14 +403,14 @@ export function RevolvingToolsShowcase() {
           position: relative;
           width: 100%;
           max-width: 900px;
-          height: 380px;
+          height: 440px;
           margin: 0 auto;
           overflow: hidden;
         }
 
         .arc-ring-decorative {
           position: absolute;
-          top: 240px;
+          top: 320px;
           left: 50%;
           width: 520px;
           height: 520px;
@@ -434,7 +434,7 @@ export function RevolvingToolsShowcase() {
         .arc-item {
           position: absolute;
           left: 50%;
-          top: 240px; /* Center of rotation */
+          top: 320px; /* Center of rotation */
           width: 110px;
           height: 110px;
           margin-left: -55px;
@@ -471,7 +471,7 @@ export function RevolvingToolsShowcase() {
         .center-logo {
           position: absolute;
           left: 50%;
-          top: 240px;
+          top: 320px;
           transform: translate(-50%, -50%);
           z-index: 10;
           pointer-events: none;
@@ -479,7 +479,7 @@ export function RevolvingToolsShowcase() {
 
         .center-text-display {
           position: absolute;
-          top: 295px;
+          top: 380px;
           left: 50%;
           transform: translateX(-50%);
           text-align: center;
