@@ -205,25 +205,25 @@ export function RevolvingToolsShowcase() {
 
           items.forEach((item, idx) => {
             const htmlItem = item as HTMLElement
-            // Space the 8 cards dynamically over 160 degrees (from -80 to +80)
-            const baseAngle = -80 + (idx * 160) / 7
+            // Distribute the 8 cards evenly around the full 360 degrees
+            const baseAngle = (idx * 360) / 8
             const currentAngle = baseAngle + angleRef.current
             
-            // Wrap the angle within the [-80, 80] degree arc limits
-            let diff = (currentAngle + 80) % 160
-            if (diff < 0) diff += 160
-            const normalAngle = diff - 80
+            // Normalize the angle to the [-180, 180] range
+            let diff = (currentAngle + 180) % 360
+            if (diff < 0) diff += 360
+            const normalAngle = diff - 180
 
             // Apply circular transformation using a 260px radius
             htmlItem.style.transform = `rotate(${normalAngle}deg) translateY(-260px)`
 
-            // Smooth fade-in/out opacity filter at the edges
+            // Smooth fade-in/out opacity filter at the horizontal edges (disappears beyond 95 deg)
             let opacity = 1
             const absAngle = Math.abs(normalAngle)
-            if (absAngle > 80) {
+            if (absAngle > 95) {
               opacity = 0
-            } else if (absAngle > 68) {
-              opacity = 1 - (absAngle - 68) / 12
+            } else if (absAngle > 75) {
+              opacity = 1 - (absAngle - 75) / 20
             }
             htmlItem.style.opacity = opacity.toFixed(3)
             htmlItem.style.pointerEvents = opacity < 0.1 ? 'none' : 'auto'
