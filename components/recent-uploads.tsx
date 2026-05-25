@@ -1,7 +1,7 @@
 "use client"
 
-import { useRef, type ReactNode } from "react"
-import { Play, ChevronLeft, ChevronRight } from "lucide-react"
+import { type ReactNode } from "react"
+import { Play } from "lucide-react"
 
 interface StaticCard {
   id: string
@@ -160,69 +160,43 @@ const staticCards: StaticCard[] = [
 ]
 
 export function RecentUploads() {
-  const scrollContainerRef = useRef<HTMLDivElement>(null)
-
-  const scrollLeft = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: -340, behavior: "smooth" })
-    }
-  }
-
-  const scrollRight = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: 340, behavior: "smooth" })
-    }
-  }
+  // Duplicate the array of cards to support seamless, infinite loop scrolling
+  const items = [...staticCards, ...staticCards]
 
   return (
-    <section className="relative w-full py-20 bg-white border-b border-gray-150/50">
+    <section className="relative w-full py-20 bg-white border-b border-gray-100 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header with Left-Right scroll buttons */}
-        <div className="flex items-end justify-between mb-12">
-          <div>
-            <span className="bg-[#EFF6FF] text-[#2563EB] text-[12px] font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-block">
-              Fresh Content
-            </span>
-            <h2 className="text-[36px] md:text-[42px] font-extrabold text-[#1E293B] leading-none mt-4">
-              Recent Uploads
-            </h2>
-            <p className="text-[15px] md:text-[16px] text-[#64748B] mt-3 font-medium">
-              Check out the latest study materials added by our community
-            </p>
-          </div>
-
-          {/* Slider controls */}
-          <div className="hidden sm:flex items-center gap-3">
-            <button
-              onClick={scrollLeft}
-              className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-all shadow-sm"
-              aria-label="Scroll left"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              onClick={scrollRight}
-              className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-all shadow-sm"
-              aria-label="Scroll right"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
+        {/* Section Header */}
+        <div className="mb-12">
+          <span className="bg-[#EFF6FF] text-[#2563EB] text-[12px] font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-block shadow-[0_2px_10px_rgba(37,99,235,0.05)]">
+            Fresh Content
+          </span>
+          <h2 className="text-[36px] md:text-[42px] font-extrabold text-[#1E293B] leading-none mt-4 tracking-tight">
+            Recent Uploads
+          </h2>
+          <p className="text-[15px] md:text-[16px] text-[#64748B] mt-3 font-medium">
+            Check out the latest study materials added by our community
+          </p>
         </div>
+      </div>
 
-        {/* Scroll Container */}
+      {/* Infinite Marquee Scroll container */}
+      <div className="group flex items-center w-full overflow-hidden select-none relative">
+        {/* Subtle fade overlay on the left & right edges for premium style */}
+        <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent z-15 pointer-events-none" />
+        <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent z-15 pointer-events-none" />
+
         <div
-          ref={scrollContainerRef}
-          className="flex gap-6 overflow-x-auto pb-8 pt-2 scrollbar-none snap-x snap-mandatory"
-          style={{ scrollbarWidth: "none" }}
+          className="flex items-center gap-6 notes-ticker-track px-4"
+          style={{ animationDuration: `${staticCards.length * 6.5}s` }}
         >
-          {staticCards.map((card) => {
+          {items.map((card, i) => {
             const isVideo = card.type === "VIDEOS"
             return (
               <div
-                key={card.id}
-                className="flex-shrink-0 w-[300px] sm:w-[320px] select-none cursor-default snap-start"
+                key={`${card.id}-${i}`}
+                className="flex-shrink-0 w-[300px] sm:w-[320px] cursor-default snap-start"
               >
                 <div className="relative rounded-2xl overflow-hidden bg-white border border-[#E2E8F0] h-[260px] flex flex-col hover:-translate-y-2 hover:shadow-[0_12px_24px_rgba(0,0,0,0.06)] transition-all duration-300">
                   {/* Thumbnail / Preview */}
@@ -259,7 +233,6 @@ export function RecentUploads() {
             )
           })}
         </div>
-
       </div>
     </section>
   )
