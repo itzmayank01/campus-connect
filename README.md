@@ -16,3 +16,5 @@ studying, not searching.
 
 ## 🛠 Tech Stack
 Next.js 14 · PostgreSQL · Prisma · Supabase Auth · AWS S3 · Gemini Pro · Tailwind CSS · Vercel
+
+<img width="2912" height="1364" alt="image" src="https://github.com/user-attachments/assets/108c3bf9-c871-4f32-b41c-27cc82ccd896" />
