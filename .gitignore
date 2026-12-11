@@ -30,3 +30,12 @@ next-env.d.ts
 terraform/.terraform/
 terraform/*.tfstate
 terraform/*.tfstate.backup
+
+# local SurrealDB data (bind-mounted by docker-compose.yml)
+/surreal_data/
+
+# OS metadata
+.DS_Store
+
+# local command output
+/prisma_push.log
