@@ -227,6 +227,48 @@ npm run dev                    # http://localhost:3000
 | `GEMINI_API_KEY` | Google AI Studio key |
 | `NEXT_PUBLIC_APP_URL` | Base URL for callbacks |
 
+### Local AI services (optional)
+
+`docker-compose.yml` runs [open-notebook](https://github.com/lfnovo/open-notebook) for StudyLab,
+with SurrealDB, Prometheus and Grafana. Every published port is bound to `127.0.0.1`, so other
+machines cannot reach them.
+
+```bash
+cp -n .env.example .env        # fill in the blanks; `openssl rand -hex 24` makes a value
+docker compose up -d
+```
+
+If you already have a `.env`, copy the variables into it instead. To make the app use
+open-notebook, set `OPEN_NOTEBOOK_API_URL=http://127.0.0.1:5055` and the same
+`OPEN_NOTEBOOK_PASSWORD` in the app's env file.
+
+#### Existing installs
+
+Earlier versions of `docker-compose.yml` had fixed passwords. They remain public in the git
+history, so choose new ones. Run `docker compose up -d` to recreate the containers with the new
+port bindings. New values in `.env` are not enough where data already exists:
+
+- **SurrealDB** keeps its old root password once `surreal_data/` has been created, so
+  open-notebook cannot sign in until you change it. Keep `SURREAL_USER=root`, then run this with
+  your new `SURREAL_PASSWORD` in place of `NEW_PASSWORD` (and your old password after
+  `--password`, if it was not `root`):
+
+  ```bash
+  echo "DEFINE USER OVERWRITE root ON ROOT PASSWORD 'NEW_PASSWORD' ROLES OWNER;" |
+    docker compose exec -T surrealdb /surreal sql --endpoint http://localhost:8000 \
+      --username root --password root --multi
+  docker compose restart open_notebook
+  ```
+
+- **Grafana** also keeps its old admin password:
+
+  ```bash
+  docker compose exec grafana grafana cli admin reset-admin-password 'NEW_PASSWORD'
+  ```
+
+- **open-notebook** cannot read provider API keys that were saved in its UI under the old
+  encryption key. Delete them and add them again.
+
 ---
 
 ## Project structure

@@ -1,5 +1,6 @@
 # docker-compose.yml
-# Run with: docker-compose up -d
+# First run: cp -n .env.example .env, fill in the blanks, then: docker compose up -d
+# Published ports are bound to 127.0.0.1, so other machines cannot reach them.
 # open-notebook REST API  → http://localhost:5055
 # open-notebook Web UI   → http://localhost:8502  (admin setup only)
 # SurrealDB              → http://localhost:8000  (internal — don't expose)
@@ -9,10 +10,15 @@ version: "3.8"
 services:
   surrealdb:
     image: surrealdb/surrealdb:v2.1.4
-    command: start --log info --user root --pass root rocksdb:/mydata/mydatabase.db
+    command: start --log info rocksdb:/mydata/mydatabase.db
     user: root
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
+    environment:
+      # Creates the root user only when the data directory is new. To change an
+      # existing password, see README "Existing installs".
+      - SURREAL_USER=${SURREAL_USER:?set SURREAL_USER in .env, see .env.example}
+      - SURREAL_PASS=${SURREAL_PASSWORD:?set SURREAL_PASSWORD in .env, see .env.example}
     volumes:
       - ./surreal_data:/mydata
     restart: always
@@ -20,15 +26,17 @@ services:
   open_notebook:
     image: lfnovo/open_notebook:v1-latest
     ports:
-      - "8502:8502" # Web UI — admin access only, NOT for students
-      - "5055:5055" # REST API — used by Campus Connect backend
+      - "127.0.0.1:8502:8502" # Web UI — admin access only, NOT for students
+      - "127.0.0.1:5055:5055" # REST API — used by Campus Connect backend
     environment:
-      # A random 32-char secret — change this in production
-      - OPEN_NOTEBOOK_ENCRYPTION_KEY=cc_studylab_secret_key_change_me_32c
+      # Encrypts provider API keys saved in the UI
+      - OPEN_NOTEBOOK_ENCRYPTION_KEY=${OPEN_NOTEBOOK_ENCRYPTION_KEY:?set OPEN_NOTEBOOK_ENCRYPTION_KEY in .env, see .env.example}
+      # Required to sign in to the UI and to call the API
+      - OPEN_NOTEBOOK_PASSWORD=${OPEN_NOTEBOOK_PASSWORD:?set OPEN_NOTEBOOK_PASSWORD in .env, see .env.example}
       # SurrealDB connection (internal docker network)
       - SURREAL_URL=ws://surrealdb:8000/rpc
-      - SURREAL_USER=root
-      - SURREAL_PASSWORD=root
+      - SURREAL_USER=${SURREAL_USER:?set SURREAL_USER in .env, see .env.example}
+      - SURREAL_PASSWORD=${SURREAL_PASSWORD:?set SURREAL_PASSWORD in .env, see .env.example}
       - SURREAL_NAMESPACE=open_notebook
       - SURREAL_DATABASE=open_notebook
       # Groq — free at console.groq.com (no credit card needed)
@@ -52,16 +60,16 @@ services:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
       - prometheus_data:/prometheus
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     restart: always
 
   grafana:
     image: grafana/grafana:latest
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     restart: always
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env, see .env.example}
     depends_on:
       - prometheus
     volumes:
