@@ -20,13 +20,17 @@
 
 const BASE_URL = process.env.OPEN_NOTEBOOK_API_URL ?? "http://localhost:5055";
 const PASSWORD  = process.env.OPEN_NOTEBOOK_PASSWORD ?? "";
+// open-notebook only accepts the password as a bearer token
+const AUTH_HEADERS: Record<string, string> = PASSWORD
+  ? { Authorization: `Bearer ${PASSWORD}` }
+  : {};
 
 // ─── Base fetch with auth + error handling ────────────────────────────────────
 
 async function onFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    ...(PASSWORD ? { "X-Password": PASSWORD } : {}),
+    ...AUTH_HEADERS,
     ...(options.headers as Record<string, string> ?? {}),
   };
 
@@ -150,13 +154,9 @@ export async function uploadPDFAsSource(
   );
 
   // Don't include Content-Type — let fetch set the multipart boundary
-  const headers: Record<string, string> = PASSWORD
-    ? { "X-Password": PASSWORD }
-    : {};
-
   const response = await fetch(`${BASE_URL}/api/sources`, {
     method:  "POST",
-    headers,
+    headers: AUTH_HEADERS,
     body:    formData,
     signal:  AbortSignal.timeout(120_000), // 2 min for large PDFs
   });
